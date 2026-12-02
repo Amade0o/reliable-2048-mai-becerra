@@ -74,13 +74,16 @@ La [cuarta consigna](docs/ASSIGNMENT-4.md) pedía registrar ejecuciones de `Cell
 
 #### Qué pasó al ampliar las corridas
 
-| Qué encontramos | Cómo lo resolvimos |
-|---|---|
-| Las trazas crecían hasta cientos de MB. El `test54` de Randoop creaba un tablero de 2048 × 2048 y Chicory registraba unos cuatro millones de celdas por grilla. Los tests 45 y 49 usaban el tamaño `(int) 'a'`, equivalente a 97. | Adaptamos `RunTests.java` para excluir un método con `-x`. Apartamos esos tres tests para esta medición y conservamos el resto de la suite. |
-| El `test25` de EvoSuite creaba un tablero de 633 × 633. Con instrumentación superaba su límite de cuatro segundos. El hilo seguía escribiendo durante el test siguiente y Daikon devolvía `Bad modbit`. | Excluimos ese método con `-x:ar.edu.unrc.game2048.Board_ESTest#test25`. Guardamos una traza por clase para poder repetir cada corrida por separado. |
-| En Windows, interrumpir Chicory podía dejar una JVM hija escribiendo en el archivo. Si reutilizábamos una traza y la nueva era más corta, quedaban datos viejos al final. | Antes de reintentar, cerrábamos los procesos hijos que seguían escribiendo y borrábamos la traza anterior. |
+| Problema | Causa | Qué hicimos |
+|---|---|---|
+| **Randoop · Trazas de cientos de MB** | Chicory registraba toda la grilla. `test54` creaba 2048 × 2048 celdas (unos 4 millones). `test45` y `test49` creaban tableros de 97 × 97 por la conversión `(int) 'a'`. | Agregamos `-x` a `RunTests.java` y excluimos solo esos tres tests de la medición. |
+| **EvoSuite · Traza corrupta** | Con un tablero de 633 × 633, `test25` superaba los 4 segundos bajo instrumentación. Su hilo seguía escribiendo durante el test siguiente y Daikon devolvía `Bad modbit`. | Excluimos `Board_ESTest#test25` y guardamos una traza por clase para repetir cada corrida por separado. |
+| **Windows · Archivo ocupado** | Al interrumpir Chicory, una JVM hija podía seguir escribiendo. | Cerrábamos ese proceso antes de reintentar. |
+| **Windows · Datos viejos en la traza** | Si la nueva traza era más corta, quedaba parte de la anterior al final. | Borrábamos el archivo anterior antes de regenerarlo. |
 
-Limitamos la instrumentación a `Board` y `Cell` y omitimos las llamadas internas a `repOK()`. Así ejecutamos la suite de Randoop en PowerShell, con el classpath en `$cp`.
+Instrumentamos `Board` y `Cell` y omitimos las llamadas internas a `repOK()`.
+
+**Comando de Randoop en PowerShell** (classpath en `$cp`)
 
 ```powershell
 # Ejemplo: Randoop sin los tests con tableros enormes
@@ -92,7 +95,7 @@ java -cp $cp daikon.Chicory '--ppt-select-pattern=ar\.edu\.unrc\.game2048\.(Boar
               randoopTests.RegressionTest0
 ```
 
-**Resultado de las cinco corridas**
+**Registro técnico de las cinco trazas**
 
 | Traza | Tests | Tamaño |
 |---|---|---|
@@ -102,8 +105,17 @@ java -cp $cp daikon.Chicory '--ppt-select-pattern=ar\.edu\.unrc\.game2048\.(Boar
 | `EvoSuite-Board` | 39 de 39 (sin `test25`) | ~329 KB |
 | `Randoop` | 51 de 51 (sin `test45`, `test49`, `test54`) | ~122 KB |
 
-- Procesamos juntas las cinco trazas y guardamos tanto el texto para revisar las propiedades como el archivo de invariantes. [Salida completa](daikon-output-completo.txt) · [Invariantes](daikon-traces/output-completo.inv.gz)
-- Mientras ampliábamos las corridas, también avanzamos con la comparación contra nuestros `repOK()`. Al reunir ambas líneas en `main`, incorporamos los resultados al informe.
+### Qué aprendimos al comparar las trazas
+
+Con Chicory registramos el estado de `Board` y `Cell` durante los tests. Con Daikon buscamos propiedades que se cumplieran en esas ejecuciones. Al comparar la muestra manual con las cinco trazas juntas, pudimos decidir qué propiedades servían como chequeos del juego.
+
+| Qué observamos | Qué concluimos |
+|---|---|
+| **Puntaje y tamaño.** Con los tests manuales, Daikon propuso que el puntaje solo valía 0 o 4 y que el tamaño solo podía ser 2, 4 o 5. Al sumar EvoSuite y Randoop, aparecieron `score >= 0` y `size >= 1` en su lugar. | Las listas describían los valores que habíamos probado. Las condiciones más generales coincidían con reglas que ya verificábamos en `Board.repOK()`. |
+| **Generador de fichas.** En ambas muestras, `randomGeneration` siempre tenía un valor distinto de `null`. Revisamos el constructor y vimos que ya exigía esa condición, pero faltaba comprobarla en `Board.repOK()`. | Agregamos el chequeo a `repOK()` para detectar un tablero con generador nulo también después de construirlo. |
+| **Un límite de puntaje engañoso.** Incluso con las cinco trazas, Daikon seguía proponiendo que el puntaje era menor que 2048. | Descartamos esa propiedad. El puntaje acumula el valor de cada fusión y puede superar 2048. Que todas las partidas observadas la cumplieran era insuficiente para convertirla en una regla. |
+
+Reunimos las corridas ampliadas y la comparación con nuestros invariantes en el informe. [Salida inicial](daikon-output.txt) · [Salida completa](daikon-output-completo.txt) · [Invariantes](daikon-traces/output-completo.inv.gz) · [Informe](docs/report.md)
 
 ## Noviembre · Ampliación del fuzzer para probar la carga de tableros
 
