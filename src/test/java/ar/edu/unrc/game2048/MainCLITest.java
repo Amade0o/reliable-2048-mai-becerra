@@ -126,7 +126,7 @@ class MainCLITest {
     @Test
     void salirInmediatamenteConQ() {
         // Cada elemento = una línea que devolverá scanner.nextLine()
-        systemIn.setInputStream(new LinesAltStream("Q"));
+        systemIn.setInputStream(new LinesAltStream("N", "Q"));
 
         new MainCLI().play();
 
@@ -135,7 +135,7 @@ class MainCLITest {
 
     @Test
     void secuenciaDeMovimientosYLuegoSalir() {
-        systemIn.setInputStream(new LinesAltStream("A", "S", "D", "W", "Q"));
+        systemIn.setInputStream(new LinesAltStream("N", "A", "S", "D", "W", "Q"));
     
         // _ _ _ _
         // _ 2 _ _
@@ -156,7 +156,7 @@ class MainCLITest {
 
     @Test
     void entradaInvalidaMuestraMensajeDeError() {
-        systemIn.setInputStream(new LinesAltStream("X", "Q"));
+        systemIn.setInputStream(new LinesAltStream("N", "X", "Q"));
 
         new MainCLI().play();
 
@@ -165,7 +165,7 @@ class MainCLITest {
 
     @Test
     void secuenciaDeMovimientosConWinningBoard() {
-        systemIn.setInputStream(new LinesAltStream("Q"));
+        systemIn.setInputStream(new LinesAltStream("N", "Q"));
     
         //    _ _ _ _
         // _ 2048 _ _
@@ -189,7 +189,7 @@ class MainCLITest {
 
     @Test
     void muestraMensajePedidoDeMovimiento() {
-        systemIn.setInputStream(new LinesAltStream("Q"));
+        systemIn.setInputStream(new LinesAltStream("N", "Q"));
 
         new MainCLI().play();
 
@@ -198,7 +198,7 @@ class MainCLITest {
 
     @Test
     void tableroGanadorMuestraMensajeDeFelicitaciones() {
-        systemIn.setInputStream(new LinesAltStream("Q"));
+        systemIn.setInputStream(new LinesAltStream("N", "Q"));
 
         Board board = createWinningBoardWithFreeCells();
         new MainCLI(board).play();
@@ -210,7 +210,7 @@ class MainCLITest {
 
     @Test
     void tableroNoGanadorNoMuestraMensajeDeFelicitaciones() {
-        systemIn.setInputStream(new LinesAltStream("Q"));
+        systemIn.setInputStream(new LinesAltStream("N", "Q"));
 
         Board board = createBoardTest1();
         new MainCLI(board).play();
@@ -220,6 +220,7 @@ class MainCLITest {
 
     @Test
     void tableroPerdedorMuestraGameOverYPuntajeFinal() {
+        systemIn.setInputStream(new LinesAltStream("N"));
         Board board = createFullLosingBoard();
 
         new MainCLI(board).play();
@@ -231,7 +232,7 @@ class MainCLITest {
 
     @Test
     void moverArribaConCeldaEnEsquinaSuperiorIzquierdaNoMueve() {
-        systemIn.setInputStream(new LinesAltStream("W", "Q"));
+        systemIn.setInputStream(new LinesAltStream("N", "W", "Q"));
 
         new MainCLI(createBoardWithSingleTopLeftTile()).play();
 
@@ -242,7 +243,7 @@ class MainCLITest {
 
     @Test
     void moverIzquierdaConCeldaEnEsquinaSuperiorIzquierdaNoMueve() {
-        systemIn.setInputStream(new LinesAltStream("A", "Q"));
+        systemIn.setInputStream(new LinesAltStream("N", "A", "Q"));
 
         new MainCLI(createBoardWithSingleTopLeftTile()).play();
 
@@ -253,7 +254,7 @@ class MainCLITest {
 
     @Test
     void moverAbajoConCeldaEnEsquinaSuperiorIzquierdaMueve() {
-        systemIn.setInputStream(new LinesAltStream("S", "Q"));
+        systemIn.setInputStream(new LinesAltStream("N", "S", "Q"));
 
         new MainCLI(createBoardWithSingleTopLeftTile()).play();
 
@@ -264,7 +265,7 @@ class MainCLITest {
 
     @Test
     void moverDerechaConCeldaEnEsquinaSuperiorIzquierdaMueve() {
-        systemIn.setInputStream(new LinesAltStream("D", "Q"));
+        systemIn.setInputStream(new LinesAltStream("N", "D", "Q"));
 
         new MainCLI(createBoardWithSingleTopLeftTile()).play();
 
@@ -284,7 +285,7 @@ class MainCLITest {
 
     @Test
     void scannerSeCierraLuegoDeSalir() {
-        systemIn.setInputStream(new LinesAltStream("Q", "Q"));
+        systemIn.setInputStream(new LinesAltStream("N", "Q", "Q"));
 
         MainCLI game = new MainCLI();
         game.play();

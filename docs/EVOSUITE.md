@@ -49,10 +49,10 @@ Después **cerrá y volvé a abrir la terminal y el IDE** para que tomen la vari
 Desde Git Bash (en Windows) o desde una terminal (en Linux):
 
 ```bash
-bash runEvosuite.sh
+bash scripts-configs/runEvosuite.sh
 ```
 
-El script baja EvoSuite si hace falta, compila, genera `Cell_ESTest.java` en `src/test/java` y corre `mvn test`. Para generar tests de otra clase, cambiá `TARGET_CLASS` en el script.
+El script baja EvoSuite si hace falta, compila, genera `Cell_ESTest.java` y `Board_ESTest.java` en `src/test/java` (pisando los que haya) y corre `mvn test`. Para cambiar las clases, editá `TARGET_CLASSES` en el script.
 
 ## Problemas comunes
 
@@ -63,4 +63,4 @@ El script baja EvoSuite si hace falta, compila, genera `Cell_ESTest.java` en `sr
 
 ## Nota
 
-Los tests se generan con `-Dno_runtime_dependency=true`: son tests JUnit 4 comunes y no usan el runtime de EvoSuite, que no funciona con Java 17+. Por eso, los tests que se generen para clases que usan azar (por ejemplo `Board`, con `Math.random()`) pueden fallar de forma intermitente.
+Los tests se generan con `-Dno_runtime_dependency=true`: son tests JUnit 4 comunes y no usan el runtime de EvoSuite, que no funciona con Java 17+. Por eso, el script genera sobre una copia del código (en `target/evosuite`) a la que le quita todo lo que usa `Math.random()`, de modo que EvoSuite tenga que usar `DeterministicRandom`. Los detalles están comentados en el script.

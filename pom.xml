@@ -15,6 +15,8 @@
         <maven.compiler.release>8</maven.compiler.release>
         <maven.compiler.testRelease>17</maven.compiler.testRelease>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- Lo completa JaCoCo con su agente; vacío si JaCoCo no corre. -->
+        <argLine></argLine>
         <junit.jupiter.version>5.9.2</junit.jupiter.version>
         <junit.vintage.version>5.9.2</junit.vintage.version>
     </properties>
@@ -101,6 +103,8 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.5.2</version>
                 <configuration>
+                    <!-- MainCLI imprime emojis: en Windows la codificación por defecto los rompe. -->
+                    <argLine>@{argLine} -Dfile.encoding=UTF-8</argLine>
                     <includes>
                         <include>**/RegressionTest*.java</include>
                         <include>**/ErrorTest*.java</include>
@@ -163,6 +167,9 @@
                         <param>evosuite.*Test</param>
                     </targetTests>
                     <threads>4</threads>
+                    <jvmArgs>
+                        <jvmArg>-Dfile.encoding=UTF-8</jvmArg>
+                    </jvmArgs>
                     <timestampedReports>false</timestampedReports>
                     <outputFormats>
                         <format>HTML</format>

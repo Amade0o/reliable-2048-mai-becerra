@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html;charset=windows-1252">
+    <link rel="stylesheet" type="text/css" href="../style.css">
+</head>
+<body>
+
+
+<h1>DeterministicRandom.java</h1>
+
+<table class="src">
+
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@78a46d7b_1'/>
+1
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@78a46d7b_1'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>package ar.edu.unrc.game2048.RandomNumGeneration;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@78a46d7b_2'/>
+2
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@78a46d7b_2'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.util.ArrayList;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@78a46d7b_3'/>
+3
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@78a46d7b_3'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.util.List;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@78a46d7b_4'/>
+4
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@78a46d7b_4'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@78a46d7b_5'/>
+5
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@78a46d7b_5'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>public class DeterministicRandom implements IRandom{</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@78a46d7b_6'/>
+6
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@78a46d7b_6'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    private final List&#60;Integer&#62; values;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@78a46d7b_7'/>
+7
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@78a46d7b_7'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    private int nextIndex;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@78a46d7b_8'/>
+8
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@78a46d7b_8'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@78a46d7b_9'/>
+9
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@78a46d7b_9'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    public DeterministicRandom(List&#60;Integer&#62; values){</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@78a46d7b_10'/>
+10
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@78a46d7b_10'>2</a>
+<span>
+
+1. &#60;init&#62; : negated conditional &rarr; KILLED<br/>
+
+2. &#60;init&#62; : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (values == null || values.isEmpty()) {</span></pre></td></tr>
+
+
+<tr>
+<td class='uncovered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@78a46d7b_11'/>
+11
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@78a46d7b_11'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='uncovered'><pre><span  class=''>            throw new IllegalArgumentException(&#34;Random values must not be empty&#34;);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@78a46d7b_12'/>
+12
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@78a46d7b_12'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@78a46d7b_13'/>
+13
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@78a46d7b_13'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        this.values = new ArrayList&#60;&#62;(values);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@78a46d7b_14'/>
+14
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@78a46d7b_14'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        this.nextIndex = 0;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@78a46d7b_15'/>
+15
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@78a46d7b_15'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@78a46d7b_16'/>
+16
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@78a46d7b_16'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@78a46d7b_17'/>
+17
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@78a46d7b_17'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public int nextRandom(){</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@78a46d7b_18'/>
+18
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@78a46d7b_18'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        int value = values.get(nextIndex);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@78a46d7b_19'/>
+19
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@78a46d7b_19'>2</a>
+<span>
+
+1. nextRandom : Replaced integer addition with subtraction &rarr; KILLED<br/>
+
+2. nextRandom : Replaced integer modulus with multiplication &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        nextIndex = (nextIndex + 1) % values.size();</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@78a46d7b_20'/>
+20
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@78a46d7b_20'>1</a>
+<span>
+
+1. nextRandom : replaced int return with 0 for ar/edu/unrc/game2048/RandomNumGeneration/DeterministicRandom::nextRandom &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return value;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@78a46d7b_21'/>
+21
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@78a46d7b_21'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@78a46d7b_22'/>
+22
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@78a46d7b_22'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>}</span></pre></td></tr>
+
+
+
+<tr><td></td><td></td><td><h2>Mutations</h2></td></tr>
+
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@78a46d7b_10'>10</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@78a46d7b_10'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>&#60;init&#62;<br/><b>Killed by : </b>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test032(randoopTests.RegressionTest0)]</span></span> negated conditional &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>&#60;init&#62;<br/><b>Killed by : </b>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test032(randoopTests.RegressionTest0)]</span></span> negated conditional &rarr; KILLED</p> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@78a46d7b_19'>19</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@78a46d7b_19'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>nextRandom<br/><b>Killed by : </b>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test067(randoopTests.RegressionTest0)]</span></span> Replaced integer addition with subtraction &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>nextRandom<br/><b>Killed by : </b>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test067(randoopTests.RegressionTest0)]</span></span> Replaced integer modulus with multiplication &rarr; KILLED</p> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@78a46d7b_20'>20</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@78a46d7b_20'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>nextRandom<br/><b>Killed by : </b>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test032(randoopTests.RegressionTest0)]</span></span> replaced int return with 0 for ar/edu/unrc/game2048/RandomNumGeneration/DeterministicRandom::nextRandom &rarr; KILLED</p> 
+</td>
+</tr>
+
+</table>
+
+
+<h2>Active mutators</h2>
+<ul>
+
+<li class='mutator'>CONDITIONALS_BOUNDARY</li>
+
+<li class='mutator'>EMPTY_RETURNS</li>
+
+<li class='mutator'>FALSE_RETURNS</li>
+
+<li class='mutator'>INCREMENTS</li>
+
+<li class='mutator'>INVERT_NEGS</li>
+
+<li class='mutator'>MATH</li>
+
+<li class='mutator'>NEGATE_CONDITIONALS</li>
+
+<li class='mutator'>NULL_RETURNS</li>
+
+<li class='mutator'>PRIMITIVE_RETURNS</li>
+
+<li class='mutator'>TRUE_RETURNS</li>
+
+<li class='mutator'>VOID_METHOD_CALLS</li>
+
+</ul>
+
+<h2>Tests examined</h2>
+<ul>
+<li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test032(randoopTests.RegressionTest0)] (0 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test067(randoopTests.RegressionTest0)] (0 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test032(randoopTests.RegressionTest0)] (0 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test067(randoopTests.RegressionTest0)] (0 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test038(randoopTests.RegressionTest0)] (0 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test123(randoopTests.RegressionTest0)] (0 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test038(randoopTests.RegressionTest0)] (0 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test123(randoopTests.RegressionTest0)] (0 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test043(randoopTests.RegressionTest0)] (0 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test103(randoopTests.RegressionTest0)] (0 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test103(randoopTests.RegressionTest0)] (0 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test121(randoopTests.RegressionTest0)] (0 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test039(randoopTests.RegressionTest0)] (0 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test045(randoopTests.RegressionTest0)] (0 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test036(randoopTests.RegressionTest0)] (0 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test077(randoopTests.RegressionTest0)] (0 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test121(randoopTests.RegressionTest0)] (0 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test077(randoopTests.RegressionTest0)] (0 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test036(randoopTests.RegressionTest0)] (0 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test022(randoopTests.RegressionTest0)] (1 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test045(randoopTests.RegressionTest0)] (1 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test114(randoopTests.RegressionTest0)] (1 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test027(randoopTests.RegressionTest0)] (1 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test023(randoopTests.RegressionTest0)] (1 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test114(randoopTests.RegressionTest0)] (1 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test016(randoopTests.RegressionTest0)] (1 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test039(randoopTests.RegressionTest0)] (1 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test043(randoopTests.RegressionTest0)] (1 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test111(randoopTests.RegressionTest0)] (1 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test042(randoopTests.RegressionTest0)] (1 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test089(randoopTests.RegressionTest0)] (2 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test101(randoopTests.RegressionTest0)] (1 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test090(randoopTests.RegressionTest0)] (1 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test102(randoopTests.RegressionTest0)] (1 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test119(randoopTests.RegressionTest0)] (1 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test023(randoopTests.RegressionTest0)] (3 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test090(randoopTests.RegressionTest0)] (2 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test102(randoopTests.RegressionTest0)] (2 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test060(randoopTests.RegressionTest0)] (2 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test044(randoopTests.RegressionTest0)] (0 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test027(randoopTests.RegressionTest0)] (3 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test117(randoopTests.RegressionTest0)] (0 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test101(randoopTests.RegressionTest0)] (2 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test111(randoopTests.RegressionTest0)] (3 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test064(randoopTests.RegressionTest0)] (1 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test119(randoopTests.RegressionTest0)] (3 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test057(randoopTests.RegressionTest0)] (0 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test022(randoopTests.RegressionTest0)] (4 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test117(randoopTests.RegressionTest0)] (1 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test060(randoopTests.RegressionTest0)] (3 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test042(randoopTests.RegressionTest0)] (3 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test089(randoopTests.RegressionTest0)] (4 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test044(randoopTests.RegressionTest0)] (3 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test064(randoopTests.RegressionTest0)] (4 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test057(randoopTests.RegressionTest0)] (2 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test128(randoopTests.RegressionTest0)] (0 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test128(randoopTests.RegressionTest0)] (0 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test105(randoopTests.RegressionTest0)] (0 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test105(randoopTests.RegressionTest0)] (0 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test016(randoopTests.RegressionTest0)] (11 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test076(randoopTests.RegressionTest0)] (1 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test110(randoopTests.RegressionTest0)] (1 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test048(randoopTests.RegressionTest0)] (2 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test110(randoopTests.RegressionTest0)] (2 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test118(randoopTests.RegressionTest0)] (2 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test097(randoopTests.RegressionTest0)] (2 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test021(randoopTests.RegressionTest0)] (2 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test118(randoopTests.RegressionTest0)] (2 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test065(randoopTests.RegressionTest0)] (1 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test070(randoopTests.RegressionTest0)] (1 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test076(randoopTests.RegressionTest0)] (2 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test065(randoopTests.RegressionTest0)] (2 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test094(randoopTests.RegressionTest0)] (1 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test126(randoopTests.RegressionTest0)] (2 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test097(randoopTests.RegressionTest0)] (3 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test126(randoopTests.RegressionTest0)] (2 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test037(randoopTests.RegressionTest0)] (1 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test125(randoopTests.RegressionTest0)] (2 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test095(randoopTests.RegressionTest0)] (3 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test026(randoopTests.RegressionTest0)] (2 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test116(randoopTests.RegressionTest0)] (4 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test099(randoopTests.RegressionTest0)] (3 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test028(randoopTests.RegressionTest0)] (5 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test095(randoopTests.RegressionTest0)] (5 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test071(randoopTests.RegressionTest0)] (2 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test116(randoopTests.RegressionTest0)] (5 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test099(randoopTests.RegressionTest0)] (4 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test096(randoopTests.RegressionTest0)] (5 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test079(randoopTests.RegressionTest0)] (3 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test127(randoopTests.RegressionTest0)] (3 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test127(randoopTests.RegressionTest0)] (3 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test125(randoopTests.RegressionTest0)] (6 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test061(randoopTests.RegressionTest0)] (4 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test037(randoopTests.RegressionTest0)] (6 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test079(randoopTests.RegressionTest0)] (4 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test070(randoopTests.RegressionTest0)] (7 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test094(randoopTests.RegressionTest0)] (6 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test059(randoopTests.RegressionTest0)] (4 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test024(randoopTests.RegressionTest0)] (3 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test069(randoopTests.RegressionTest0)] (3 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test048(randoopTests.RegressionTest0)] (9 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test040(randoopTests.RegressionTest0)] (4 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test071(randoopTests.RegressionTest0)] (5 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test041(randoopTests.RegressionTest0)] (3 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test062(randoopTests.RegressionTest0)] (5 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test029(randoopTests.RegressionTest0)] (5 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test069(randoopTests.RegressionTest0)] (4 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test096(randoopTests.RegressionTest0)] (8 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test033(randoopTests.RegressionTest0)] (3 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test106(randoopTests.RegressionTest0)] (4 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test074(randoopTests.RegressionTest0)] (3 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test100(randoopTests.RegressionTest0)] (6 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test093(randoopTests.RegressionTest0)] (6 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test028(randoopTests.RegressionTest0)] (10 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test100(randoopTests.RegressionTest0)] (7 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test061(randoopTests.RegressionTest0)] (7 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test106(randoopTests.RegressionTest0)] (5 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test115(randoopTests.RegressionTest0)] (6 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test088(randoopTests.RegressionTest0)] (5 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test058(randoopTests.RegressionTest0)] (7 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test073(randoopTests.RegressionTest0)] (5 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test051(randoopTests.RegressionTest0)] (7 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test088(randoopTests.RegressionTest0)] (5 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test055(randoopTests.RegressionTest0)] (5 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test115(randoopTests.RegressionTest0)] (6 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test093(randoopTests.RegressionTest0)] (7 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test098(randoopTests.RegressionTest0)] (5 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test073(randoopTests.RegressionTest0)] (6 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test051(randoopTests.RegressionTest0)] (8 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test026(randoopTests.RegressionTest0)] (11 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test078(randoopTests.RegressionTest0)] (7 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test112(randoopTests.RegressionTest0)] (7 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test040(randoopTests.RegressionTest0)] (9 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test098(randoopTests.RegressionTest0)] (6 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test041(randoopTests.RegressionTest0)] (8 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test059(randoopTests.RegressionTest0)] (11 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test074(randoopTests.RegressionTest0)] (8 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test078(randoopTests.RegressionTest0)] (8 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test062(randoopTests.RegressionTest0)] (11 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test058(randoopTests.RegressionTest0)] (11 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test112(randoopTests.RegressionTest0)] (9 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test055(randoopTests.RegressionTest0)] (12 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test085(randoopTests.RegressionTest0)] (10 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test021(randoopTests.RegressionTest0)] (19 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test029(randoopTests.RegressionTest0)] (16 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test085(randoopTests.RegressionTest0)] (13 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test024(randoopTests.RegressionTest0)] (17 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test033(randoopTests.RegressionTest0)] (19 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test012(randoopTests.RegressionTest0)] (0 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test017(randoopTests.RegressionTest0)] (0 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test017(randoopTests.RegressionTest0)] (0 ms)</li><li>randoopTests.RegressionTest.[engine:junit-vintage]/[runner:randoopTests.RegressionTest]/[test:randoopTests.RegressionTest0]/[test:test052(randoopTests.RegressionTest0)] (0 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test052(randoopTests.RegressionTest0)] (0 ms)</li><li>randoopTests.RegressionTest0.[engine:junit-vintage]/[runner:randoopTests.RegressionTest0]/[test:test012(randoopTests.RegressionTest0)] (2 ms)</li>
+</ul>
+
+<br/>
+
+Report generated by <a href='https://pitest.org'>PIT</a> 1.15.0
+
+</body>
+</html>

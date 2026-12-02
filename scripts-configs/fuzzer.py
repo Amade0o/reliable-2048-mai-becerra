@@ -211,7 +211,7 @@ class Mutator:
 
 
 def is_valid_board(board: str, size: int) -> bool:
-    """Oráculo: dice si `board` cumple la gramática (size filas, size celdas, 0 o potencia de 2)."""
+    """Oráculo: dice si `board` cumple la gramática (size filas, size celdas, 0 o potencia de 2 mayor que 1)."""
     rows = board.split(';')
     if len(rows) != size:
         return False
@@ -223,7 +223,7 @@ def is_valid_board(board: str, size: int) -> bool:
             if not cell.isdigit():
                 return False
             value = int(cell)
-            if value != 0 and value & (value - 1) != 0:
+            if value != 0 and (value == 1 or value & (value - 1) != 0):
                 return False
     return True
 

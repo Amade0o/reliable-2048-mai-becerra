@@ -41,6 +41,13 @@ public class CellTest {
     }
 
     @Test
+    public void CellConstructorOne(){
+        assertThrows(IllegalArgumentException.class, () -> {
+            new Cell(1);
+        });
+    }
+
+    @Test
     public void isEmpty(){
         //Arrange
         int value = 0;
