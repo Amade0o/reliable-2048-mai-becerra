@@ -1,30 +1,38 @@
 # REPORT.MD
-## Notas y consultas
 
-### Nota
-El assignment 3 pide generar tests con EvoSuite. Como en la etapa anterior se nos había dado la opción de usar EvoSuite y esas métricas ya estaban generadas, en la fase 1 de este assignment usamos Randoop. Ambas herramientas se corren con los scripts `scripts-configs/runEvosuite.sh` y `scripts-configs/runRandoop.sh`.
+En el Assignment 1 escribimos pruebas unitarias con JUnit para `Cell` y `Board`. Con esas pruebas corregimos errores en los movimientos y en la detección de fin de partida, y refactorizamos los cuatro movimientos con el patrón Strategy. Esa suite manual fue el punto de partida para las mediciones del Assignment 2.
 
-### Phase 1: (Se utilizó randoop)
+## REPORT PARA EL ASSIGNMENT 2.
+
+La consigna escrita pedía generar tests con Randoop, pero el profesor nos permitió elegir entre Randoop y EvoSuite. Elegimos EvoSuite y registramos las métricas de los tests generados.
+
+## REPORT PARA EL ASSIGNMENT 3.
+
+La consigna de esta entrega pedía usar EvoSuite. Como ya lo habíamos usado en el Assignment 2, el profesor nos indicó que hiciéramos la fase 1 con Randoop. Las dos herramientas se ejecutan con los scripts `scripts-configs/runEvosuite.sh` y `scripts-configs/runRandoop.sh`.
+
+### Fase 1 · Generación de tests con Randoop
+
 #### 1.1
+
 Se ejecutó Randoop sobre `Board`, `Cell` y `DeterministicRandom`. Los inputs generados se describen en 1.2.
 
-#### 1.2 
+#### 1.2
+
 ##### What kinds of inputs did RANDOOP (not evosuite) generate?
+
 - **Referencias nulas** son enviadas a constructores y metodos para verificar manejo de excepciones
 - **Conversiones de caracteres a enteros** (Casteos de primitivos): Se emplean literales de tipo char casteados implícita o explícitamente a enteros para definir coordenadas o dimensiones
-- **Valores Límite e Inválidos:** Dimensiones de tablero no válidas como 0 y -1, o tamaños inusuales como 1 y 97. También coordenadas fuera de rango como Position(2048, 0) o Position(32, 100) 
+- **Valores Límite e Inválidos:** Dimensiones de tablero no válidas como 0 y -1, o tamaños inusuales como 1 y 97. También coordenadas fuera de rango como Position(2048, 0) o Position(32, 100)
 - **Secuencias de números pseudoaleatorios fijas:** Arreglos de enteros repetitivos como new Integer[] { 100, 1, 1, 10, 1 } utilizados para instanciar la clase DeterministicRandom y controlar las posiciones de aparición de fichas
 - **Enumeraciones y tipos incompatibles:** Direcciones del tablero (Direction.UP, RIGHT, LEFT, DOWN), e instancias de objetos no relacionados (String, Board, short) pasados como parámetro a métodos .equals()
 
 ##### Are the test oracles (assertions) meaningful, or are they mostly regression assertions?
+
 Son mayormente aserciones de regresión debido a la naturaleza de randoop
 
 ##### Are there any tests that seem fragile or hard to understand?
-Si, los tests no son para nada faciles de leer, son en muchos casos muy largos, con llamadas complejas y muchas instrucciones.
-Ademas son fragiles debido a muchas dependencias de toString() para verificar el buen funcionamiento
 
-
-## REPORT PARA EL ASSIGNMENT 3. 
+Si, los tests no son para nada faciles de leer, son en muchos casos muy largos, con llamadas complejas y muchas instrucciones. Ademas son fragiles debido a muchas dependencias de toString() para verificar el buen funcionamiento
 
 ### Assignment 3 — Comparación EvoSuite vs. Randoop, Fuzzer y Reflexiones
 
@@ -39,49 +47,22 @@ Ademas son fragiles debido a muchas dependencias de toString() para verificar el
 | Randoop (sin repOK(), con DeterministicRandom) | 67% (misses 532/1603) | 66% (misses 102/297) | 59% (misses 93/225) | 60% (143/239) | 88% (143/163) |
 | Randoop + repOK() como contrato (con DeterministicRandom) | 72% (misses 443/1603) | 72% (misses 84/297) | 61% (misses 87/225) | 56% (135/239) | 86% (135/157) |
 
-## Comparación EvoSuite vs. Randoop
+#### Comparación EvoSuite vs. Randoop
 
 *Similitudes*
 
-- Las dos herramientas crean pruebas de forma automática. Para ello, combinan
-  diferentes constructores y métodos públicos de las clases, sin necesidad de
-  escribir las pruebas una por una.
-- Ninguna de las dos entiende la intención del programa: ambas producen
-  mayormente *aserciones de regresión* (assertEquals contra el valor que
-  efectivamente devolvió el método en el momento de la generación), no
-  aserciones basadas en la especificación. Esto se nota fuerte en los tests
-  generados para Board y Cell, donde las aserciones dependen de
-  toString() en vez de expresar la propiedad que debería cumplirse.
-- Ambas generan tests frágiles y poco legibles para un humano: nombres
-  autogenerados (test01, test02...), secuencias de llamadas largas y
-  poco relacionadas con un escenario de uso real del juego.
+- Las dos herramientas crean pruebas de forma automática. Para ello, combinan diferentes constructores y métodos públicos de las clases, sin necesidad de escribir las pruebas una por una.
+- Ninguna de las dos entiende la intención del programa: ambas producen mayormente *aserciones de regresión* (assertEquals contra el valor que efectivamente devolvió el método en el momento de la generación), no aserciones basadas en la especificación. Esto se nota fuerte en los tests generados para Board y Cell, donde las aserciones dependen de toString() en vez de expresar la propiedad que debería cumplirse.
+- Ambas generan tests frágiles y poco legibles para un humano: nombres autogenerados (test01, test02...), secuencias de llamadas largas y poco relacionadas con un escenario de uso real del juego.
 
 *Diferencias*
 
-- *Estrategia de búsqueda*: EvoSuite usa un algoritmo evolutivo que intenta
-  aumentar la cobertura de ramas, instrucciones y excepciones. Randoop genera
-  secuencias aleatorias de llamadas, elimina las que fallan o no aportan
-  información y conserva las que descubren estados nuevos.
-- *Entradas generadas*: Randoop produjo más casos límite, como referencias
-  nulas, dimensiones inválidas, posiciones fuera de rango, valores fijos para
-  `DeterministicRandom` y objetos incompatibles usados con `equals()`. EvoSuite
-  generó secuencias más dirigidas a cubrir condiciones específicas de `Board`
-  y `Cell`, aunque también usó datos artificiales.
-- *Cobertura*: sin `repOK()`, EvoSuite obtuvo menos cobertura de líneas que
-  Randoop (61% frente a 66%) y casi la misma de ramas (59% en ambos). Con
-  `repOK()` y `DeterministicRandom` en las dos herramientas, EvoSuite quedó
-  arriba en líneas (77% frente a 72%), ramas (73% frente a 61%) y mutation
-  score (76% frente a 56%).
-- *Uso de `repOK()`*: sin `DeterministicRandom`, EvoSuite mejoró de 61% a 76%
-  en líneas, de 59% a 72% en ramas y de 46% a 56% en mutation score. En Randoop
-  la cobertura de líneas pasó de 66% a 72% y la de ramas de 59% a 61%, pero el
-  mutation score bajó de 60% a 56%.
-- *Uso de `DeterministicRandom` en EvoSuite*: con `repOK()` en ambas corridas,
-  las líneas y las ramas casi no cambiaron (de 76% a 77% y de 72% a 73%), pero
-  el mutation score subió de 56% a 76% y el test strength de 68% a 91%.
-- *Test strength*: el mejor valor fue el de EvoSuite con `repOK()` y
-  `DeterministicRandom` (91%), seguido por Randoop (88% sin `repOK()` y 86% con
-  `repOK()`) y las otras dos corridas de EvoSuite (75% y 68%).
+- *Estrategia de búsqueda*: EvoSuite usa un algoritmo evolutivo que intenta aumentar la cobertura de ramas, instrucciones y excepciones. Randoop genera secuencias aleatorias de llamadas, elimina las que fallan o no aportan información y conserva las que descubren estados nuevos.
+- *Entradas generadas*: Randoop produjo más casos límite, como referencias nulas, dimensiones inválidas, posiciones fuera de rango, valores fijos para `DeterministicRandom` y objetos incompatibles usados con `equals()`. EvoSuite generó secuencias más dirigidas a cubrir condiciones específicas de `Board` y `Cell`, aunque también usó datos artificiales.
+- *Cobertura*: sin `repOK()`, EvoSuite obtuvo menos cobertura de líneas que Randoop (61% frente a 66%) y casi la misma de ramas (59% en ambos). Con `repOK()` y `DeterministicRandom` en las dos herramientas, EvoSuite quedó arriba en líneas (77% frente a 72%), ramas (73% frente a 61%) y mutation score (76% frente a 56%).
+- *Uso de `repOK()`*: sin `DeterministicRandom`, EvoSuite mejoró de 61% a 76% en líneas, de 59% a 72% en ramas y de 46% a 56% en mutation score. En Randoop la cobertura de líneas pasó de 66% a 72% y la de ramas de 59% a 61%, pero el mutation score bajó de 60% a 56%.
+- *Uso de `DeterministicRandom` en EvoSuite*: con `repOK()` en ambas corridas, las líneas y las ramas casi no cambiaron (de 76% a 77% y de 72% a 73%), pero el mutation score subió de 56% a 76% y el test strength de 68% a 91%.
+- *Test strength*: el mejor valor fue el de EvoSuite con `repOK()` y `DeterministicRandom` (91%), seguido por Randoop (88% sin `repOK()` y 86% con `repOK()`) y las otras dos corridas de EvoSuite (75% y 68%).
 
 *Fortalezas y debilidades*
 
@@ -90,97 +71,58 @@ Ademas son fragiles debido a muchas dependencias de toString() para verificar el
 | EvoSuite | Búsqueda dirigida por cobertura, mejora mucho si se le da un oráculo explícito (repOK()); bueno para forzar ramas puntuales | Sin DeterministicRandom, los tests generados son inestables/flaky en los métodos que usan Math.random() |
 | Randoop | Exploración feedback-directed encuentra bugs con entradas inválidas/límite, buen test strength | Cobertura más pareja pero no maximizada específicamente, tests aún más largos/difíciles de leer, dependencia fuerte de toString() en las aserciones generadas |
 
-## Cómo funciona el fuzzer y qué se implementó en fuzz()
+#### Cómo funciona el fuzzer y qué se implementó en fuzz()
 
-### Primera etapa: movimientos aleatorios
+##### Primera etapa: movimientos aleatorios
 
-El fuzzer (scripts-configs/fuzzer.py) sigue la estructura propuesta por
-The Fuzzing Book: separa la generación de entradas (Fuzzer) de la
-ejecución del programa bajo prueba (Runner).
+El fuzzer (scripts-configs/fuzzer.py) sigue la estructura propuesta por The Fuzzing Book: separa la generación de entradas (Fuzzer) de la ejecución del programa bajo prueba (Runner).
 
-- *CLIRunner* lanza el juego como subproceso
-  (java -ea -cp ./target/classes ar.edu.unrc.game2048.MainCLI), le manda
-  la entrada fuzzeada por stdin, y clasifica el resultado:
+- *CLIRunner* lanza el juego como subproceso (java -ea -cp ./target/classes ar.edu.unrc.game2048.MainCLI), le manda la entrada fuzzeada por stdin, y clasifica el resultado:
   - PASS si el proceso termina con código 0 y sin salida en stderr.
-  - FAIL si el proceso termina con código distinto de 0 o escribe algo en
-    stderr (por ejemplo, una excepción no capturada o un AssertionError
-    de un assert repOK() fallido).
-  - UNRESOLVED si el proceso no termina dentro del timeout (10s), lo que
-    se interpreta como colgado.
-- *RandomFuzzer.fuzz()* genera un input válido: elige una longitud
-  aleatoria entre min_length y max_length (por defecto 10 a 50), y por
-  cada posición elige una tecla al azar de manera uniforme entre a, s,
-  w, d (izquierda, abajo, arriba, derecha). Al final agrega q para
-  salir prolijamente. Cada tecla queda en su propia línea, terminando en
-  \n, tal como requiere el CLI:
+  - FAIL si el proceso termina con código distinto de 0 o escribe algo en stderr (por ejemplo, una excepción no capturada o un AssertionError de un assert repOK() fallido).
+  - UNRESOLVED si el proceso no termina dentro del timeout (10s), lo que se interpreta como colgado.
+- *RandomFuzzer.fuzz()* genera un input válido: elige una longitud aleatoria entre min_length y max_length (por defecto 10 a 50), y por cada posición elige una tecla al azar de manera uniforme entre a, s, w, d (izquierda, abajo, arriba, derecha). Al final agrega q para salir prolijamente. Cada tecla queda en su propia línea, terminando en \n, tal como requiere el CLI:
 
-  python
+  ```python
   def fuzz(self) -> str:
       length = random.randint(self.min_length, self.max_length)
       moves = [random.choice(KEYS) for _ in range(length)]
       moves.append('q')
       return '\n'.join(moves) + '\n'
-  
+  ```
 
-  Es un fuzzer puramente aleatorio, sin mutación de casos previos ni
-  gramática más elaborada: cada movimiento es independiente y equiprobable,
-  lo que es suficiente para este programa porque el alfabeto de entradas
-  válidas es muy chico (4 movimientos + salir) y el estado del juego
-  (Board) es lo que realmente varía en cada corrida según el azar interno
-  del juego.
-- main() corre 20 trials, imprime el resultado de cada uno y un resumen
-  final con la cantidad de PASS/FAIL/UNRESOLVED.
+  Es un fuzzer puramente aleatorio, sin mutación de casos previos ni gramática más elaborada: cada movimiento es independiente y equiprobable, lo que es suficiente para este programa porque el alfabeto de entradas válidas es muy chico (4 movimientos + salir) y el estado del juego (Board) es lo que realmente varía en cada corrida según el azar interno del juego.
+- main() corre 20 trials, imprime el resultado de cada uno y un resumen final con la cantidad de PASS/FAIL/UNRESOLVED.
 
-### Segunda etapa: tableros generados por gramática y mutación
+##### Segunda etapa: tableros generados por gramática y mutación
 
-Después se agregó un constructor `Board(int, String)`, que permite cargar un
-tablero desde el CLI, y se extendió el fuzzer para atacar esa entrada:
+Después se agregó un constructor `Board(int, String)`, que permite cargar un tablero desde el CLI, y se extendió el fuzzer para atacar esa entrada:
 
-- *GrammarFuzzer* genera tableros válidos según la gramática
-  `board ::= row (";" row){n-1}`, `row ::= cell ("," cell){n-1}`, donde cada
-  celda es 0 o una potencia de 2 (de 2 a 1024).
-- *BoardRunner* elige tablero manual (`Y`) y envía por stdin el tamaño, el
-  tablero y una secuencia de movimientos de RandomFuzzer. Es lo que hoy usa
-  main() (`python3 scripts-configs/fuzzer.py`).
-- *Mutator* aplica, con 20% de probabilidad, una mutación de un carácter
-  (insertar, borrar o reemplazar) para obtener tableros probablemente
-  inválidos.
-- *mutation_main* (`python3 scripts-configs/fuzzer.py mutate`) corre 100
-  pruebas y usa `is_valid_board` como oráculo: reporta crashes, timeouts,
-  tableros válidos rechazados y tableros inválidos aceptados.
+- *GrammarFuzzer* genera tableros válidos según la gramática `board ::= row (";" row){n-1}`, `row ::= cell ("," cell){n-1}`, donde cada celda es 0 o una potencia de 2 (de 2 a 1024).
+- *BoardRunner* elige tablero manual (`Y`) y envía por stdin el tamaño, el tablero y una secuencia de movimientos de RandomFuzzer. Es lo que hoy usa main() (`python3 scripts-configs/fuzzer.py`).
+- *Mutator* aplica, con 20% de probabilidad, una mutación de un carácter (insertar, borrar o reemplazar) para obtener tableros probablemente inválidos.
+- *mutation_main* (`python3 scripts-configs/fuzzer.py mutate`) corre 100 pruebas y usa `is_valid_board` como oráculo: reporta crashes, timeouts, tableros válidos rechazados y tableros inválidos aceptados.
 
-## Bugs encontrados
+#### Bugs encontrados
 
-### Primera etapa: sin fallas
+##### Primera etapa: sin fallas
 
-Se corrió el fuzzer con -ea habilitado (assertions activas) y con
-assert repOK() integrado en Board, Cell y MainCLI (ver
-src/main/java/ar/edu/unrc/game2048/MainCLI.java:37-80, que llama a
-repOK() después de cada movimiento).
+Se corrió el fuzzer con -ea habilitado (assertions activas) y con assert repOK() integrado en Board, Cell y MainCLI (ver src/main/java/ar/edu/unrc/game2048/MainCLI.java:37-80, que llama a repOK() después de cada movimiento).
 
-En 20 corridas de secuencias aleatorias de 10 a 50 movimientos no se
-encontró ningún crash ni ninguna violación de repOK():
+En 20 corridas de secuencias aleatorias de 10 a 50 movimientos no se encontró ningún crash ni ninguna violación de repOK():
 
-
+```
 Summary:
   PASS        : 20/20
   FAIL        : 0/20
   UNRESOLVED  : 0/20
+```
 
+No se identificaron bugs reproducibles con el fuzzer en esa configuración. Esto es consistente con que repOK() ya estaba bien integrado desde el Assignment 2 y con que el espacio de movimientos válidos es reducido: el fuzzer nunca envía teclas inválidas (solo a/s/w/d/q), así que no ejercita las rutas de manejo de entrada inválida del CLI. Una extensión natural sería agregar ocasionalmente teclas fuera del alfabeto válido o inputs mal formados (líneas vacías, mayúsculas, EOF anticipado) para estresar también el parsing de comandos del MainCLI, no solo la lógica del tablero.
 
-No se identificaron bugs reproducibles con el fuzzer en esa configuración.
-Esto es consistente con que repOK() ya estaba bien integrado desde
-el Assignment 2 y con que el espacio de movimientos válidos es reducido:
-el fuzzer nunca envía teclas inválidas (solo a/s/w/d/q), así que no ejercita
-las rutas de manejo de entrada inválida del CLI. Una extensión natural sería
-agregar ocasionalmente teclas fuera del alfabeto válido o inputs mal
-formados (líneas vacías, mayúsculas, EOF anticipado) para estresar también
-el parsing de comandos del MainCLI, no solo la lógica del tablero.
+##### Segunda etapa: 3 bugs en la carga de tableros
 
-### Segunda etapa: 3 bugs en la carga de tableros
-
-Al atacar la entrada del tablero con GrammarFuzzer y Mutator aparecieron tres
-bugs, ya corregidos (ver `docs/errores-fuzzer.md`):
+Al atacar la entrada del tablero con GrammarFuzzer y Mutator aparecieron tres bugs, ya corregidos (ver `docs/errores-fuzzer.md`):
 
 | Bug | Entrada de ejemplo (una línea por `/`) | Arreglo |
 |---|---|---|
@@ -188,50 +130,30 @@ bugs, ya corregidos (ver `docs/errores-fuzzer.md`):
 | `Board` aceptaba celdas con signo `+`, porque `Integer.parseInt` lo admite | `Y / 1 / +32 / q` | Cada celda debe cumplir `[0-9]+` |
 | `Board` aceptaba `,` o `;` de más al final, porque `split` descarta los vacíos finales | `Y / 1 / 2, / q` | Se usa `split(..., -1)` |
 
-Los bugs 2 y 3 aparecieron recién después de arreglar el 1, porque el crash los
-tapaba.
+Los bugs 2 y 3 aparecieron recién después de arreglar el 1, porque el crash los tapaba.
 
-## Reflexiones: ¿qué técnica fue más efectiva para este programa?
+#### Reflexiones: ¿qué técnica fue más efectiva para este programa?
 
-### Para cobertura de código
+##### Para cobertura de código
 
-Los tests manuales del Assignment 1 siguen
-  siendo, por lejos, los más efectivos (97% líneas / 96% ramas / 91%
-  mutation score), porque fueron escritos entendiendo la especificación del
-  juego y apuntando deliberadamente a los casos límite del dominio (bordes
-  del tablero, fusiones de fichas, condiciones de fin de juego).
-### Entre las técnicas automáticas
+Los tests manuales del Assignment 1 siguen siendo, por lejos, los más efectivos (97% líneas / 96% ramas / 91% mutation score), porque fueron escritos entendiendo la especificación del juego y apuntando deliberadamente a los casos límite del dominio (bordes del tablero, fusiones de fichas, condiciones de fin de juego).
 
-La mejor fue EvoSuite con repOK() y DeterministicRandom: 77% de líneas, 73%
-  de ramas, 76% de mutation score y 91% de test strength, frente a 72%, 61%,
-  56% y 86% de Randoop con repOK(). Sin DeterministicRandom, en cambio,
-  EvoSuite superaba a Randoop con repOK() en cobertura (76% / 72%) pero quedaba
-  por debajo en test strength (68%).
-### Como técnica de *bug finding*
+##### Entre las técnicas automáticas
 
-El fuzzer es cualitativamente distinto
-  a EvoSuite/Randoop: en vez de maximizar cobertura de código a nivel de
-  unidad, ejercita el programa completo a través de su interfaz real (stdin
-  del CLI), con secuencias largas de interacciones que pueden disparar
-  bugs de integración (por ejemplo, un repOK() roto tras muchos
-  movimientos encadenados) que un test unitario difícilmente reproduciría.
-  EvoSuite y Randoop también prueban secuencias de llamadas a métodos, pero
-  sobre las clases directamente, no una sesión de juego a través del CLI.
-  Con movimientos aleatorios no encontró fallas; al generar y mutar tableros
-  de entrada encontró los 3 bugs descriptos arriba.
-### En conjunto
+La mejor fue EvoSuite con repOK() y DeterministicRandom: 77% de líneas, 73% de ramas, 76% de mutation score y 91% de test strength, frente a 72%, 61%, 56% y 86% de Randoop con repOK(). Sin DeterministicRandom, en cambio, EvoSuite superaba a Randoop con repOK() en cobertura (76% / 72%) pero quedaba por debajo en test strength (68%).
 
-Las tres técnicas son complementarias: EvoSuite/Randoop
-  son mejores para maximizar cobertura de código rápido y sin esfuerzo
-  manual, mientras que el fuzzer es mejor para validar el programa de
-  extremo a extremo y su manejo de entradas. En nuestras corridas el fuzzer
-  fue el que encontró bugs nuevos, y entre los generadores de tests el mejor
-  resultado fue el de EvoSuite con repOK() y DeterministicRandom.
+##### Como técnica de *bug finding*
 
+El fuzzer es cualitativamente distinto a EvoSuite/Randoop: en vez de maximizar cobertura de código a nivel de unidad, ejercita el programa completo a través de su interfaz real (stdin del CLI), con secuencias largas de interacciones que pueden disparar bugs de integración (por ejemplo, un repOK() roto tras muchos movimientos encadenados) que un test unitario difícilmente reproduciría. EvoSuite y Randoop también prueban secuencias de llamadas a métodos, pero sobre las clases directamente, no una sesión de juego a través del CLI. Con movimientos aleatorios no encontró fallas; al generar y mutar tableros de entrada encontró los 3 bugs descriptos arriba.
 
-## REPORT PARA EL ASSIGNMENT 4. 
+##### En conjunto
+
+Las tres técnicas son complementarias: EvoSuite/Randoop son mejores para maximizar cobertura de código rápido y sin esfuerzo manual, mientras que el fuzzer es mejor para validar el programa de extremo a extremo y su manejo de entradas. En nuestras corridas el fuzzer fue el que encontró bugs nuevos, y entre los generadores de tests el mejor resultado fue el de EvoSuite con repOK() y DeterministicRandom.
+
+## REPORT PARA EL ASSIGNMENT 4.
 
 ### Assignment 4 — Invariantes definidos por daikon
+
 Estos tests solo fueron ejecutados sobre los tests manuales
 
 #### Cell
@@ -262,7 +184,7 @@ Estos tests solo fueron ejecutados sobre los tests manuales
 | `randomGeneration.getClass() == MathRandom` | `OBJECT` | Falsa |
 | `DEFAULT_SIZE >= this.score`, `WINNING_VALUE > this.size` | `OBJECT` | Falsa |
 
-### Ampliación de la traza (punto 3.3)
+#### Ampliación de la traza (punto 3.3)
 
 Primero se infirió con `BoardTest` y `CellTest` solamente (`daikon-output.txt`). Después se amplió la traza con los tests de EvoSuite (`Board_ESTest`, `Cell_ESTest`) y los de Randoop (`RegressionTest0`), sin `MainCLITest` (`daikon-output-completo.txt`). Se excluyeron `Board_ESTest#test25` y `RegressionTest0#test45`, `test49` y `test54`, porque crean tableros enormes (de 633 x 633 hasta 2048 x 2048) y hacen inviable la traza.
 
@@ -282,10 +204,9 @@ Primero se infirió con `BoardTest` y `CellTest` solamente (`daikon-output.txt`)
 
 Ampliar la traza sacó varias invariantes falsas, pero no todas, y dejó aparecer invariantes correctas que antes estaban tapadas. Lo que no se resolvió con más tests es lo que depende de la forma de la propiedad (por ejemplo, la disyunción `value == 0 || value es potencia de 2`) y no de los datos.
 
+### Fase 4: Comparación
 
-## Fase 4: Comparación
-
-### 4.1 Daikon contra `repOK()`
+#### 4.1 Daikon contra `repOK()`
 
 Lo primero que miramos fue qué parte de nuestros `repOK()` volvió a aparecer sola en la salida de Daikon. Con la traza completa, casi todo lo "fácil" está:
 
@@ -323,7 +244,7 @@ Después del cambio corrimos toda la suite (`mvn clean test`, 202 tests entre ma
 
 El otro hallazgo, el de `Cell(1)`, también lo corregimos: el constructor y el `repOK()` de `Cell` ahora exigen que el valor sea 0 o una potencia de 2 mayor que 1, y agregamos un test en `CellTest`. Como los tests generados que usaban `Cell(1)` dejaban de pasar, volvimos a correr EvoSuite y Randoop (registro en `reportes/7_cell1-fix-record/`). Las métricas de este reporte corresponden a las corridas anteriores a esta corrección.
 
-### 4.2 Daikon contra los otros oráculos
+#### 4.2 Daikon contra los otros oráculos
 
 Después de cuatro assignments tenemos cinco fuentes de oráculos, y para este programa en particular se comportaron distinto:
 
@@ -343,7 +264,7 @@ Su límite es que todo lo que dice depende de la traza. Con los tests manuales s
 
 Un último dato práctico: los tests generados automáticamente fueron un obstáculo para trazar. Algunos de Randoop y de EvoSuite construyen tableros de entre 97 x 97 y 2048 x 2048 celdas, y como Chicory vuelca el estado completo en cada llamada, la traza llegaba a cientos de megas y los tests se colgaban. Tuvimos que excluir cuatro tests para poder trabajar.
 
-### Phase 4.2 — Comparación de todas las fuentes de oráculos
+##### Phase 4.2 — Comparación de todas las fuentes de oráculos
 
 | Fuente | Cómo se producen los oráculos | Fortalezas | Debilidades |
 |---|---|---|---|
@@ -353,6 +274,6 @@ Un último dato práctico: los tests generados automáticamente fueron un obstá
 | Aserciones de EvoSuite | Se ejecutó `scripts-configs/runEvosuite.sh` con EvoSuite 1.0.6. Generó y mutó tests para maximizar la cobertura. Se probaron tres variantes: **sin `repOK()`**, **con `repOK()` como oráculo adicional** y **con `repOK()` y `DeterministicRandom`**. | Automáticas y con buena cobertura; mejoran al contar con `repOK()`. | Suelen ser de regresión y dependen de la calidad de `repOK()`. |
 | Invariantes de Daikon | Se instrumentó el programa con Chicory y se generaron trazas `.dtrace`; luego `daikon.jar` infirió invariantes a partir de varias ejecuciones. **Daikon no usó `repOK()` para generar sus invariantes**: sus resultados se compararon con `repOK()` después. | Generalizan el comportamiento observado. | Dependen de la calidad de la traza y pueden ser falsas. |
 
-#### ¿Qué técnica produjo los oráculos más útiles para este programa?
+###### ¿Qué técnica produjo los oráculos más útiles para este programa?
 
 Para este programa, **los oráculos más útiles fueron `repOK()` junto con las aserciones manuales**: expresan la intención del juego, incluidas propiedades que Daikon no pudo inferir, como la potencia de 2 o la forma de la grilla. **Daikon** fue un buen complemento: infirió contratos de método a bajo costo y detectó un chequeo que faltaba en `repOK()`, pero sus invariantes dependen de la traza y algunos son falsos. **EvoSuite con `repOK()`** logró más cobertura que sin él, y Randoop fue útil para explorar casos límite, aunque las aserciones de regresión de ambos son frágiles.
