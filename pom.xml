@@ -182,4 +182,40 @@
         </plugins>
     </build>
 
+    <profiles>
+        <!-- Métricas de "alcance común": deja fuera las clases que no todas las técnicas
+             pueden usar. Uso: mvn clean test jacoco:report org.pitest:pitest-maven:mutationCoverage -Palcance-comun
+             MainCLI: los generadores no la testean. MathRandom: prohibida con determinismo.
+             DeterministicRandom: prohibida sin determinismo. -->
+        <profile>
+            <id>alcance-comun</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.jacoco</groupId>
+                        <artifactId>jacoco-maven-plugin</artifactId>
+                        <configuration>
+                            <excludes>
+                                <exclude>ar/edu/unrc/game2048/MainCLI.class</exclude>
+                                <exclude>ar/edu/unrc/game2048/RandomNumGeneration/MathRandom.class</exclude>
+                                <exclude>ar/edu/unrc/game2048/RandomNumGeneration/DeterministicRandom.class</exclude>
+                            </excludes>
+                        </configuration>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.pitest</groupId>
+                        <artifactId>pitest-maven</artifactId>
+                        <configuration>
+                            <excludedClasses>
+                                <param>ar.edu.unrc.game2048.MainCLI</param>
+                                <param>ar.edu.unrc.game2048.RandomNumGeneration.MathRandom</param>
+                                <param>ar.edu.unrc.game2048.RandomNumGeneration.DeterministicRandom</param>
+                            </excludedClasses>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+
 </project>

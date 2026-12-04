@@ -12,7 +12,7 @@ Se ejecutó Randoop sobre `Board`, `Cell` y `DeterministicRandom`. Los inputs ge
 ##### What kinds of inputs did RANDOOP (not evosuite) generate?
 - **Referencias nulas** son enviadas a constructores y metodos para verificar manejo de excepciones
 - **Conversiones de caracteres a enteros** (Casteos de primitivos): Se emplean literales de tipo char casteados implícita o explícitamente a enteros para definir coordenadas o dimensiones
-- **Valores Límite e Inválidos:** Dimensiones de tablero no válidas como 0 y -1, o tamaños inusuales como 1 y 97. También coordenadas fuera de rango como Position(2048, 0) o Position(32, 100) 
+- **Valores Límite e Inválidos:** Dimensiones de tablero no válidas como 0, o tamaños inusuales como 1 y 97. También posiciones como Position(2048, 0) o Position(32, 100) y accesos fuera de rango como getCell(0, 10)
 - **Secuencias de números pseudoaleatorios fijas:** Arreglos de enteros repetitivos como new Integer[] { 100, 1, 1, 10, 1 } utilizados para instanciar la clase DeterministicRandom y controlar las posiciones de aparición de fichas
 - **Enumeraciones y tipos incompatibles:** Direcciones del tablero (Direction.UP, RIGHT, LEFT, DOWN), e instancias de objetos no relacionados (String, Board, short) pasados como parámetro a métodos .equals()
 
@@ -28,7 +28,23 @@ Ademas son fragiles debido a muchas dependencias de toString() para verificar el
 
 ### Assignment 3 — Comparación EvoSuite vs. Randoop, Fuzzer y Reflexiones
 
-#### Resumen de métricas por técnica
+#### Cronología
+
+| Fecha | Qué cambió | Registro |
+|---|---|---|
+| 13/08 – 09/09 | Tests manuales de `Cell`, `Board` y la consola | `reportes/1_baseline/`, `reportes/2_test-manuales-record/` |
+| 11/09 | Primeros tests de EvoSuite | `reportes/3_evosuite-record/` |
+| 11/09 | Se agrega `repOK()` y se vuelve a correr EvoSuite | `reportes/4_evosuite-repok-record/` |
+| 17/09 | Se completa el fuzzer. Se agregan `IRandom`, `DeterministicRandom` y Randoop | |
+| 22/09 | Registros de Randoop y de EvoSuite con `DeterministicRandom` | `reportes/5_randoop-record/`, `reportes/6_randoop-sin-repok-record/`, `reportes/evosuite-noflaky-record/` |
+| 15/10 | Assignment 4: Daikon | |
+| 05/11 | Constructor `Board(int, String)` y fuzzer con gramática y mutación | |
+| 02/12 | Corrección de `Cell(1)`, nuevo script de EvoSuite y tests regenerados | `reportes/7_cell1-fix-record/` |
+| 04/12 | Variantes en los scripts y comparación de todas las técnicas sobre el mismo código | `reportes/8_comparacion-final/` |
+
+#### Medidas históricas (código anterior a los cambios)
+
+Valores tal como se midieron en su momento.
 
 | Técnica | Instruction Cov. (JaCoCo) | Line Cov. (JaCoCo) | Branch Cov. (JaCoCo) | Mutation Cov. (PIT) | Test Strength (PIT) |
 |---|---|---|---|---|---|
@@ -38,6 +54,50 @@ Ademas son fragiles debido a muchas dependencias de toString() para verificar el
 | EvoSuite + repOK() + DeterministicRandom | 80% (misses 316/1603) | 77% (misses 68/297) | 73% (misses 59/225) | 76% (182/239) | 91% (182/201) |
 | Randoop (sin repOK(), con DeterministicRandom) | 67% (misses 532/1603) | 66% (misses 102/297) | 59% (misses 93/225) | 60% (143/239) | 88% (143/163) |
 | Randoop + repOK() como contrato (con DeterministicRandom) | 72% (misses 443/1603) | 72% (misses 84/297) | 61% (misses 87/225) | 56% (135/239) | 86% (135/157) |
+
+Estas filas no miden el mismo código: los tests manuales se midieron sobre 236 líneas y el resto sobre 297. Además, en la corrida de Randoop "sin `repOK()`" solo se había quitado el contrato, y los tests seguían llamando a `repOK()` como un método más.
+
+Después de corregir `Cell(1)` (02/12, 345 líneas) se midió:
+
+| Técnica | Instruction Cov. (JaCoCo) | Line Cov. (JaCoCo) | Branch Cov. (JaCoCo) | Mutation Cov. (PIT) | Test Strength (PIT) |
+|---|---|---|---|---|---|
+| EvoSuite + repOK() + DeterministicRandom | 75% (misses 459/1862) | 71% (misses 100/345) | 70% (misses 78/257) | 66% (179/270) | 86% (179/207) |
+| Randoop + repOK() como contrato (con DeterministicRandom) | 70% (misses 557/1862) | 68% (misses 109/345) | 62% (misses 97/257) | 51% (137/270) | 79% (137/173) |
+
+#### Comparación final (todas las técnicas sobre el mismo código)
+
+**Todo el programa**
+
+| Técnica | Instruction Cov. (JaCoCo) | Line Cov. (JaCoCo) | Branch Cov. (JaCoCo) | Mutation Cov. (PIT) | Test Strength (PIT) |
+|---|---|---|---|---|---|
+| Tests manuales | 76% (misses 429/1862) | 81% (misses 63/345) | 75% (misses 64/257) | 79% (213/270) | 92% (213/231) |
+| EvoSuite (sin repOK(), sin DeterministicRandom) | 76% (misses 440/1862) | 72% (misses 96/345) | 72% (misses 70/257) | 57% (154/270) | 79% (154/194) |
+| EvoSuite + repOK() (sin DeterministicRandom) | 75% (misses 449/1862) | 71% (misses 98/345) | 71% (misses 74/257) | 50% (134/270) | 63% (134/214) |
+| EvoSuite + repOK() + DeterministicRandom | 67% (misses 605/1862) | 64% (misses 122/345) | 63% (misses 94/257) | 65% (175/270) | 91% (175/192) |
+| Randoop (sin repOK(), con DeterministicRandom) | 62% (misses 705/1862) | 61% (misses 132/345) | 54% (misses 116/257) | 48% (129/270) | 81% (129/159) |
+| Randoop + repOK() como contrato (con DeterministicRandom) | 62% (misses 705/1862) | 61% (misses 132/345) | 54% (misses 116/257) | 47% (128/270) | 81% (128/159) |
+| Suite completa actual (manuales + EvoSuite y Randoop con repOK() y DeterministicRandom) | 83% (misses 303/1862) | 86% (misses 46/345) | 78% (misses 54/257) | 86% (232/270) | 96% (232/241) |
+
+**Lógica del juego (alcance común)**
+
+Sin `MainCLI`, `MathRandom` ni `DeterministicRandom`, que no todas las técnicas pueden usar. Se excluyen solo clases: los constructores de `Board` y `repOK()` siguen contando, aunque no todas las variantes puedan llamarlos directamente.
+
+| Técnica | Instruction Cov. (JaCoCo) | Line Cov. (JaCoCo) | Branch Cov. (JaCoCo) | Mutation Cov. (PIT) | Test Strength (PIT) |
+|---|---|---|---|---|---|
+| Tests manuales | 79% (misses 314/1536) | 85% (misses 37/258) | 76% (misses 53/226) | 83% (188/227) | 93% (188/202) |
+| EvoSuite (sin repOK(), sin DeterministicRandom) | 91% (misses 124/1536) | 94% (misses 13/258) | 82% (misses 39/226) | 55% (125/227) | 65% (125/192) |
+| EvoSuite + repOK() (sin DeterministicRandom) | 91% (misses 131/1536) | 94% (misses 15/258) | 81% (misses 42/226) | 59% (134/227) | 63% (134/212) |
+| EvoSuite + repOK() + DeterministicRandom | 79% (misses 321/1536) | 82% (misses 44/258) | 70% (misses 66/226) | 75% (170/227) | 91% (170/187) |
+| Randoop (sin repOK(), con DeterministicRandom) | 72% (misses 416/1536) | 79% (misses 53/258) | 61% (misses 87/226) | 54% (123/227) | 80% (123/154) |
+| Randoop + repOK() como contrato (con DeterministicRandom) | 72% (misses 416/1536) | 79% (misses 53/258) | 61% (misses 87/226) | 55% (124/227) | 81% (124/154) |
+| Suite completa actual | 85% (misses 230/1536) | 88% (misses 29/258) | 79% (misses 46/226) | 89% (202/227) | 98% (202/207) |
+
+**Cómo se obtuvo**
+
+- Cada carpeta de `reportes/8_comparacion-final/` guarda los tests, JaCoCo y PITest; la subcarpeta `alcance-comun/` tiene la segunda medición, hecha con `mvn clean test jacoco:report org.pitest:pitest-maven:mutationCoverage -Palcance-comun`.
+- EvoSuite: `scripts-configs/runEvosuite.sh` (con `repOK()` y `DeterministicRandom`), `... sin-determinismo` y `... sin-repok-sin-determinismo`.
+- Randoop: `scripts-configs/runRandoop.sh` y `... sin-repok`. En ambas se omiten los constructores de `Board` que usan azar, incluido `Board(int, String)`.
+- En las variantes sin determinismo se marcaron con `@Ignore` los tests inestables (8 de 73 sin `repOK()` y 9 de 84 con `repOK()`) y se quitaron las referencias a la librería de EvoSuite. Los archivos originales de `Board` están como `Board_ESTest.java.original`.
 
 ## Comparación EvoSuite vs. Randoop
 
@@ -67,27 +127,31 @@ Ademas son fragiles debido a muchas dependencias de toString() para verificar el
   `DeterministicRandom` y objetos incompatibles usados con `equals()`. EvoSuite
   generó secuencias más dirigidas a cubrir condiciones específicas de `Board`
   y `Cell`, aunque también usó datos artificiales.
-- *Cobertura*: sin `repOK()`, EvoSuite obtuvo menos cobertura de líneas que
-  Randoop (61% frente a 66%) y casi la misma de ramas (59% en ambos). Con
-  `repOK()` y `DeterministicRandom` en las dos herramientas, EvoSuite quedó
-  arriba en líneas (77% frente a 72%), ramas (73% frente a 61%) y mutation
-  score (76% frente a 56%).
-- *Uso de `repOK()`*: sin `DeterministicRandom`, EvoSuite mejoró de 61% a 76%
-  en líneas, de 59% a 72% en ramas y de 46% a 56% en mutation score. En Randoop
-  la cobertura de líneas pasó de 66% a 72% y la de ramas de 59% a 61%, pero el
-  mutation score bajó de 60% a 56%.
+- *Cobertura*: sobre el mismo código, con `repOK()` y `DeterministicRandom` en
+  las dos herramientas, EvoSuite quedó arriba de Randoop en líneas (64% frente a
+  61%), ramas (63% frente a 54%), mutation score (65% frente a 47%) y test
+  strength (91% frente a 81%). En la lógica del juego la diferencia es de 82%
+  frente a 79% en líneas y de 75% frente a 55% en mutation score.
+- *Uso de `repOK()`*: en EvoSuite sin `DeterministicRandom`, en estas corridas
+  agregar `repOK()` no mejoró los resultados (líneas de 72% a 71%, mutation
+  score de 57% a 50%). En Randoop las dos variantes generaron 56 tests con la
+  misma cobertura, y los mutantes detectados difieren en uno. El contrato sirve
+  para detectar violaciones del invariante durante la generación y no se
+  encontró ninguna.
 - *Uso de `DeterministicRandom` en EvoSuite*: con `repOK()` en ambas corridas,
-  las líneas y las ramas casi no cambiaron (de 76% a 77% y de 72% a 73%), pero
-  el mutation score subió de 56% a 76% y el test strength de 68% a 91%.
-- *Test strength*: el mejor valor fue el de EvoSuite con `repOK()` y
-  `DeterministicRandom` (91%), seguido por Randoop (88% sin `repOK()` y 86% con
-  `repOK()`) y las otras dos corridas de EvoSuite (75% y 68%).
+  el mutation score subió de 50% a 65% y el test strength de 63% a 91%, y no
+  hizo falta desactivar tests. La cobertura de líneas bajó de 71% a 64% porque
+  con determinismo EvoSuite no puede usar `Board()`, `Board(int)` ni
+  `Board(int, String)`.
+- *Test strength*: entre los generadores, el mejor valor fue el de EvoSuite con
+  `repOK()` y `DeterministicRandom` (91%), seguido por Randoop (81%), EvoSuite
+  sin `repOK()` (79%) y EvoSuite con `repOK()` sin determinismo (63%).
 
 *Fortalezas y debilidades*
 
 | | Fortalezas | Debilidades |
 |---|---|---|
-| EvoSuite | Búsqueda dirigida por cobertura, mejora mucho si se le da un oráculo explícito (repOK()); bueno para forzar ramas puntuales | Sin DeterministicRandom, los tests generados son inestables/flaky en los métodos que usan Math.random() |
+| EvoSuite | Búsqueda dirigida por cobertura; bueno para forzar ramas puntuales; con DeterministicRandom logra aserciones precisas | Sin DeterministicRandom, los tests generados son inestables/flaky en los métodos que usan Math.random() |
 | Randoop | Exploración feedback-directed encuentra bugs con entradas inválidas/límite, buen test strength | Cobertura más pareja pero no maximizada específicamente, tests aún más largos/difíciles de leer, dependencia fuerte de toString() en las aserciones generadas |
 
 ## Cómo funciona el fuzzer y qué se implementó en fuzz()
@@ -195,18 +259,19 @@ tapaba.
 
 ### Para cobertura de código
 
-Los tests manuales del Assignment 1 siguen
-  siendo, por lejos, los más efectivos (97% líneas / 96% ramas / 91%
-  mutation score), porque fueron escritos entendiendo la especificación del
-  juego y apuntando deliberadamente a los casos límite del dominio (bordes
-  del tablero, fusiones de fichas, condiciones de fin de juego).
+Sobre el código final, los tests manuales son la técnica individual más
+  efectiva en todo el programa (81% líneas / 75% ramas / 79% mutation score),
+  porque fueron escritos entendiendo la especificación del juego y apuntando a
+  los casos límite del dominio. En la lógica del juego, EvoSuite sin
+  `DeterministicRandom` cubre más líneas (94% frente a 85%), pero detecta muchos
+  menos mutantes (55% y 59% frente a 83%). Sumar las suites generadas a los
+  tests manuales da el mejor resultado (86% líneas / 86% mutation score).
 ### Entre las técnicas automáticas
 
-La mejor fue EvoSuite con repOK() y DeterministicRandom: 77% de líneas, 73%
-  de ramas, 76% de mutation score y 91% de test strength, frente a 72%, 61%,
-  56% y 86% de Randoop con repOK(). Sin DeterministicRandom, en cambio,
-  EvoSuite superaba a Randoop con repOK() en cobertura (76% / 72%) pero quedaba
-  por debajo en test strength (68%).
+La que más mutantes detectó fue EvoSuite con repOK() y DeterministicRandom: 65%
+  de mutation score y 91% de test strength, frente a 47% y 81% de Randoop con
+  repOK(). Las variantes de EvoSuite sin DeterministicRandom cubren más código
+  (72% y 71% de líneas), pero con menor mutation score (57% y 50%).
 ### Como técnica de *bug finding*
 
 El fuzzer es cualitativamente distinto
@@ -222,11 +287,11 @@ El fuzzer es cualitativamente distinto
 ### En conjunto
 
 Las tres técnicas son complementarias: EvoSuite/Randoop
-  son mejores para maximizar cobertura de código rápido y sin esfuerzo
+  son útiles para sumar cobertura y casos límite rápido y sin esfuerzo
   manual, mientras que el fuzzer es mejor para validar el programa de
   extremo a extremo y su manejo de entradas. En nuestras corridas el fuzzer
   fue el que encontró bugs nuevos, y entre los generadores de tests el mejor
-  resultado fue el de EvoSuite con repOK() y DeterministicRandom.
+  mutation score fue el de EvoSuite con repOK() y DeterministicRandom.
 
 
 ## REPORT PARA EL ASSIGNMENT 4. 
@@ -321,7 +386,7 @@ if (randomGeneration == null) {
 
 Después del cambio corrimos toda la suite (`mvn clean test`, 202 tests entre manuales, EvoSuite y Randoop) y siguen pasando todos.
 
-El otro hallazgo, el de `Cell(1)`, también lo corregimos: el constructor y el `repOK()` de `Cell` ahora exigen que el valor sea 0 o una potencia de 2 mayor que 1, y agregamos un test en `CellTest`. Como los tests generados que usaban `Cell(1)` dejaban de pasar, volvimos a correr EvoSuite y Randoop (registro en `reportes/7_cell1-fix-record/`). Las métricas de este reporte corresponden a las corridas anteriores a esta corrección.
+El otro hallazgo, el de `Cell(1)`, también lo corregimos: el constructor y el `repOK()` de `Cell` ahora exigen que el valor sea 0 o una potencia de 2 mayor que 1, y agregamos un test en `CellTest`. Como los tests generados que usaban `Cell(1)` dejaban de pasar, volvimos a correr EvoSuite y Randoop (registro en `reportes/7_cell1-fix-record/`). La comparación final del Assignment 3 se midió después de esta corrección.
 
 ### 4.2 Daikon contra los otros oráculos
 
@@ -349,10 +414,10 @@ Un último dato práctico: los tests generados automáticamente fueron un obstá
 |---|---|---|---|
 | Aserciones manuales | Se escriben a mano según la especificación. | Precisas y significativas. | Requieren tiempo y pueden omitir casos. |
 | `repOK()` | Se escribe a mano y se comprueba durante la ejecución. | Reutilizable y se verifica continuamente. | Tiene las mismas limitaciones que las aserciones manuales. |
-| Aserciones de regresión de Randoop | Se ejecutó `scripts-configs/runRandoop.sh`, usando Maven, las clases compiladas y `randoop-all-4.3.4.jar`. Randoop generó secuencias de llamadas y guardó los valores observados como aserciones. Se compararon dos variantes: **sin `repOK()`** y **con `repOK()` como contrato**, que Randoop toma de la anotación `@CheckRep`. | Automáticas y exploran muchos casos. | Frágiles y no necesariamente significativas. |
-| Aserciones de EvoSuite | Se ejecutó `scripts-configs/runEvosuite.sh` con EvoSuite 1.0.6. Generó y mutó tests para maximizar la cobertura. Se probaron tres variantes: **sin `repOK()`**, **con `repOK()` como oráculo adicional** y **con `repOK()` y `DeterministicRandom`**. | Automáticas y con buena cobertura; mejoran al contar con `repOK()`. | Suelen ser de regresión y dependen de la calidad de `repOK()`. |
+| Aserciones de regresión de Randoop | Se ejecutó `scripts-configs/runRandoop.sh`, usando Maven, las clases compiladas y `randoop-all-4.3.4.jar`. Randoop generó secuencias de llamadas y guardó los valores observados como aserciones. Se compararon dos variantes: **sin `repOK()`** y **con `repOK()` como contrato**, que Randoop toma de la anotación `@CheckRep`. Para la variante sin `repOK()` (`scripts-configs/runRandoop.sh sin-repok`) se genera sobre una copia del código sin esa anotación y además se omite el método. | Automáticas y exploran muchos casos. | Frágiles y no necesariamente significativas. |
+| Aserciones de EvoSuite | Se ejecutó `scripts-configs/runEvosuite.sh` con EvoSuite 1.0.6. Generó y mutó tests para maximizar la cobertura. Se probaron tres variantes: **sin `repOK()`**, **con `repOK()` como oráculo adicional** y **con `repOK()` y `DeterministicRandom`**. | Automáticas y con buena cobertura. | Suelen ser de regresión y dependen de la calidad de `repOK()`. |
 | Invariantes de Daikon | Se instrumentó el programa con Chicory y se generaron trazas `.dtrace`; luego `daikon.jar` infirió invariantes a partir de varias ejecuciones. **Daikon no usó `repOK()` para generar sus invariantes**: sus resultados se compararon con `repOK()` después. | Generalizan el comportamiento observado. | Dependen de la calidad de la traza y pueden ser falsas. |
 
 #### ¿Qué técnica produjo los oráculos más útiles para este programa?
 
-Para este programa, **los oráculos más útiles fueron `repOK()` junto con las aserciones manuales**: expresan la intención del juego, incluidas propiedades que Daikon no pudo inferir, como la potencia de 2 o la forma de la grilla. **Daikon** fue un buen complemento: infirió contratos de método a bajo costo y detectó un chequeo que faltaba en `repOK()`, pero sus invariantes dependen de la traza y algunos son falsos. **EvoSuite con `repOK()`** logró más cobertura que sin él, y Randoop fue útil para explorar casos límite, aunque las aserciones de regresión de ambos son frágiles.
+Para este programa, **los oráculos más útiles fueron `repOK()` junto con las aserciones manuales**: expresan la intención del juego, incluidas propiedades que Daikon no pudo inferir, como la potencia de 2 o la forma de la grilla. **Daikon** fue un buen complemento: infirió contratos de método a bajo costo y detectó un chequeo que faltaba en `repOK()`, pero sus invariantes dependen de la traza y algunos son falsos. **EvoSuite** con `DeterministicRandom` fue el generador que más mutantes detectó, y Randoop fue útil para explorar casos límite, aunque las aserciones de regresión de ambos son frágiles.

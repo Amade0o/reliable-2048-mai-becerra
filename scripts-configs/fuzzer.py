@@ -176,6 +176,11 @@ class BoardRunner(CLIRunner):
         inp = "Y\n" + str(self.size) + "\n" + board + "\n" + self.moves.fuzz()
         return super().run(inp)
 
+class DefaultBoardRunner(CLIRunner):
+    """Elige tablero aleatorio (N) y le pasa los movimientos."""
+
+    def run(self, moves: str):
+        return super().run("N\n" + moves)
 
 # ---------------------------------------------------------------------------
 # Mutator: rompe un tablero válido para obtener tableros (probablemente) inválidos
@@ -267,11 +272,7 @@ def mutation_main(trials: int = 100, size: int = 4):
 # Main: run the fuzzer and report results
 # ---------------------------------------------------------------------------
 
-def main():
-    size = 4
-    runner = BoardRunner(size)
-    fuzzer = GrammarFuzzer(size)
-
+def main(runner: Runner, fuzzer: Fuzzer):
     trials = 20
     outcomes = {PASS: 0, FAIL: 0, UNRESOLVED: 0}
 
@@ -303,7 +304,10 @@ def main():
 
 if __name__ == "__main__":
     import sys
-    if len(sys.argv) > 1 and sys.argv[1] == "mutate":
+    mode = sys.argv[1] if len(sys.argv) > 1 else ""
+    if mode == "mutate":
         mutation_main()
+    elif mode == "moves":
+        main(DefaultBoardRunner(), RandomFuzzer())
     else:
-        main()
+        main(BoardRunner(4), GrammarFuzzer(4))

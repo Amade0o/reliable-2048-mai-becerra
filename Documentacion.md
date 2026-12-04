@@ -57,7 +57,7 @@ La [tercera consigna](docs/ASSIGNMENT-3.md), incorporada el 17 de septiembre, pe
 
 ### Comparación de suites · Medir las pruebas manuales y generadas
 
-- **Nos quedaban dos pendientes al cerrar la semana.** Faltaba medir Randoop con JaCoCo y PITest y escribir el informe, que valía el 25 % de la entrega. Corrimos las suites por separado, guardamos también una medición de EvoSuite con pruebas reproducibles y ordenamos los resultados para poder compararlos. La etiqueta `assigment3` y la rama `Seminario-en-Ciencias-de-la-Computacion-main` quedaron en esa versión. [Mediciones por suite](reportes/) · [Informe](docs/report.md)
+- Corrimos las suites por separado, guardamos también una medición de EvoSuite con pruebas reproducibles y ordenamos los resultados para poder compararlos. La etiqueta `assigment3` y la rama `Seminario-en-Ciencias-de-la-Computacion-main` quedaron en esa versión. [Mediciones por suite](reportes/) · [Informe](docs/report.md)
 
 ## Octubre · Assignment 4 · Evaluar lo que Daikon infería
 
