@@ -102,7 +102,7 @@ PASO 6 (OPCIONAL) — Ver el reporte de invariantes
 PASO 7 (OPCIONAL) — Traza extra con el fuzzer
 ─────────────────────────────────────────────────────────
 
-    python3 scripts-configs/fuzzer.py | \
+    python3 -c 'from src.main.python.fuzzer import MoveFuzzer; print("N"); print(MoveFuzzer().fuzz(), end="")' | \
     java -cp "lib/daikon.jar:target/classes:$(cat cp.txt)" \
          daikon.Chicory \
          '--ppt-select-pattern=ar\.edu\.unrc\.game2048\.(Board|Cell)([^A-Za-z0-9_]|$)' \

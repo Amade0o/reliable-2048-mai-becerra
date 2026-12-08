@@ -157,13 +157,13 @@ Sin `MainCLI`, `MathRandom` ni `DeterministicRandom`, que no todas las técnicas
 
 ##### Primera etapa: movimientos aleatorios
 
-El fuzzer (scripts-configs/fuzzer.py) sigue la estructura propuesta por The Fuzzing Book: separa la generación de entradas (Fuzzer) de la ejecución del programa bajo prueba (Runner).
+El fuzzer (`src/main/python/fuzzer/`) sigue la estructura propuesta por The Fuzzing Book: separa la generación de entradas (Fuzzer) de la ejecución del programa bajo prueba (Runner).
 
 - *CLIRunner* lanza el juego como subproceso (java -ea -cp ./target/classes ar.edu.unrc.game2048.MainCLI), le manda la entrada fuzzeada por stdin, y clasifica el resultado:
   - PASS si el proceso termina con código 0 y sin salida en stderr.
   - FAIL si el proceso termina con código distinto de 0 o escribe algo en stderr (por ejemplo, una excepción no capturada o un AssertionError de un assert repOK() fallido).
   - UNRESOLVED si el proceso no termina dentro del timeout (10s), lo que se interpreta como colgado.
-- *RandomFuzzer.fuzz()* genera un input válido: elige una longitud aleatoria entre min_length y max_length (por defecto 10 a 50), y por cada posición elige una tecla al azar de manera uniforme entre a, s, w, d (izquierda, abajo, arriba, derecha). Al final agrega q para salir prolijamente. Cada tecla queda en su propia línea, terminando en \n, tal como requiere el CLI:
+- *MoveFuzzer.fuzz()* genera un input válido: elige una longitud aleatoria entre min_length y max_length (por defecto 10 a 50), y por cada posición elige una tecla al azar de manera uniforme entre a, s, w, d (izquierda, abajo, arriba, derecha). Al final agrega q para salir prolijamente. Cada tecla queda en su propia línea, terminando en \n, tal como requiere el CLI:
 
   ```python
   def fuzz(self) -> str:
@@ -180,10 +180,10 @@ El fuzzer (scripts-configs/fuzzer.py) sigue la estructura propuesta por The Fuzz
 
 Después se agregó un constructor `Board(int, String)`, que permite cargar un tablero desde el CLI, y se extendió el fuzzer para atacar esa entrada:
 
-- *GrammarFuzzer* genera tableros válidos según la gramática `board ::= row (";" row){n-1}`, `row ::= cell ("," cell){n-1}`, donde cada celda es 0 o una potencia de 2 (de 2 a 1024).
-- *BoardRunner* elige tablero manual (`Y`) y envía por stdin el tamaño, el tablero y una secuencia de movimientos de RandomFuzzer. Es lo que hoy usa main() (`python3 scripts-configs/fuzzer.py`).
-- *Mutator* aplica, con 20% de probabilidad, una mutación de un carácter (insertar, borrar o reemplazar) para obtener tableros probablemente inválidos.
-- *mutation_main* (`python3 scripts-configs/fuzzer.py mutate`) corre 100 pruebas y usa `is_valid_board` como oráculo: reporta crashes, timeouts, tableros válidos rechazados y tableros inválidos aceptados.
+- *BoardFuzzer* genera tableros válidos según la gramática `board ::= row (";" row){n-1}`, `row ::= cell ("," cell){n-1}`, donde cada celda es 0 o una potencia de 2 (de 2 a 1024).
+- *ManualBoardRunner* elige tablero manual (`Y`) y envía por stdin el tamaño, el tablero y una secuencia de movimientos de MoveFuzzer. Es lo que hoy usa main() (`python3 -m src.main.python.fuzzer`).
+- *BoardMutator* aplica, con 20% de probabilidad, una mutación de un carácter (insertar, borrar o reemplazar) para obtener tableros probablemente inválidos.
+- *fuzz_board_mutations* (`python3 -m src.main.python.fuzzer mutate`) corre 100 pruebas y usa `is_valid_board` como oráculo: reporta crashes, timeouts, tableros válidos rechazados y tableros inválidos aceptados.
 
 #### Bugs encontrados
 
