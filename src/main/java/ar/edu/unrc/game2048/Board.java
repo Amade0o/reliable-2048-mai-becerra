@@ -347,14 +347,13 @@ public class Board {
     public boolean move(MoveStrategy moveStrategy){
         Board previous = new Board(this);
 
-        // For each column
-        for (int col = 0; col < size; col++) {
+        for (int lineIndex = 0; lineIndex < size; lineIndex++) {
             //Create a list of cells
-            List<Cell> column = moveStrategy.extractLine(this, col);
+            List<Cell> line = moveStrategy.extractLine(this, lineIndex);
 
-            // Remove empty cells (slide up)
+            // Remove empty cells
             List<Cell> nonEmpty = new ArrayList<>();
-            for (Cell cell : column) {
+            for (Cell cell : line) {
                 if (!cell.isEmpty()) {
                     nonEmpty.add(cell);
                 }
@@ -381,8 +380,7 @@ public class Board {
                 merged.add(Cell.EMPTY);
             }
 
-            // Put back into the column
-            moveStrategy.writeLine(this, col, merged);
+            moveStrategy.writeLine(this, lineIndex, merged);
         }
 
         boolean moved = !this.equals(previous);
