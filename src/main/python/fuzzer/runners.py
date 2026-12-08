@@ -1,0 +1,49 @@
+import subprocess
+
+from .generators import MoveFuzzer
+
+
+PASS = "PASS"
+FAIL = "FAIL"
+UNRESOLVED = "UNRESOLVED"
+
+
+class Runner:
+    def run(self, game_input: str):
+        raise NotImplementedError
+
+
+class CLIRunner(Runner):
+    COMMAND = ["java", "-ea", "-cp", "./target/classes", "ar.edu.unrc.game2048.MainCLI"]
+    TIMEOUT = 10
+
+    def run(self, game_input: str):
+        try:
+            result = subprocess.run(
+                self.COMMAND,
+                input=game_input,
+                capture_output=True,
+                text=True,
+                timeout=self.TIMEOUT,
+            )
+        except subprocess.TimeoutExpired:
+            return None, UNRESOLVED
+
+        if result.returncode != 0 or result.stderr:
+            return result, FAIL
+        return result, PASS
+
+
+class ManualBoardRunner(CLIRunner):
+    def __init__(self, size: int = 4):
+        self.size = size
+        self.move_fuzzer = MoveFuzzer()
+
+    def run(self, board: str):
+        moves = self.move_fuzzer.generate_moves()
+        return super().run(f"Y\n{self.size}\n{board}\n{moves}")
+
+
+class DefaultBoardRunner(CLIRunner):
+    def run(self, moves: str):
+        return super().run("N\n" + moves)
