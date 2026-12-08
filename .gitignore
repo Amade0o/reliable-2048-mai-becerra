@@ -1,6 +1,8 @@
 # Compiled class file
 *.class
 target/
+__pycache__/
+*.pyc
 
 # Log file
 *.log

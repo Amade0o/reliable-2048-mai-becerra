@@ -27,6 +27,7 @@ if [ "$1" = "sin-repok" ]; then
   OMIT=$WORK/omit.txt
 fi
 
+echo "Generando tests con Randoop"
 java -cp "lib/randoop-all-4.3.4.jar${CP_SEP}$CLASSES" \
   randoop.main.Main gentests \
   --testclass=ar.edu.unrc.game2048.Board \
@@ -38,4 +39,5 @@ java -cp "lib/randoop-all-4.3.4.jar${CP_SEP}$CLASSES" \
   --junit-output-dir=src/test/java \
   --junit-package-name=randoopTests
 
+echo "Ejecutando los tests con Maven"
 mvn test

@@ -343,7 +343,6 @@ public class Board {
     }
 
     // ==================== MOVE OPERATIONS (WITH DESIGN PROBLEMS) ====================
-    //NEW METHOD: Uses the strategys
     public boolean move(MoveStrategy moveStrategy){
         Board previous = new Board(this);
 
