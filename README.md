@@ -1,4 +1,4 @@
-# 2048 · comandos para la defensa
+# 2048 
 
 Desde la raíz del repo
 
