@@ -19,6 +19,7 @@ class CLIRunner(Runner):
 
     def run(self, game_input: str):
         try:
+            # Envía la entrada a Java
             result = subprocess.run(
                 self.COMMAND,
                 input=game_input,
@@ -39,11 +40,13 @@ class ManualBoardRunner(CLIRunner):
         self.size = size
         self.move_fuzzer = MoveFuzzer()
 
+    # Carga tablero y genera movimientos
     def run(self, board: str):
         moves = self.move_fuzzer.generate_moves()
         return super().run(f"Y\n{self.size}\n{board}\n{moves}")
 
 
 class DefaultBoardRunner(CLIRunner):
+    # Usa tablero generado por Java
     def run(self, moves: str):
         return super().run("N\n" + moves)
