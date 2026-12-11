@@ -37,12 +37,33 @@ class BoardFuzzer(Fuzzer):
     def __init__(self, size: int = 4):
         self.size = size
 
-    def generate_row(self) -> str:
-        cells = [random.choice(self.CELL_VALUES) for _ in range(self.size)]
-        return ",".join(cells)
+    def _generate(self, start: str) -> str:
+        #Traductor
+        grammar = {
+            "<inicio>": "<tablero>",
+            "<tablero>": " ; ".join(["<fila>"] * self.size),
+            "<fila>": " , ".join(["<celda>"] * self.size),
+            "<celda>": self.CELL_VALUES,
+        }
+
+        def expand(symbol):
+            #Casos base
+            if symbol == "<celda>":
+                return random.choice(grammar["<celda>"])
+
+            if symbol not in grammar:
+                return symbol
+
+            result = ""
+            parts = grammar[symbol].split() 
+            for part in parts:
+                result += expand(part)
+            return result
+
+        return expand(start)
 
     def generate_board(self) -> str:
-        return ";".join(self.generate_row() for _ in range(self.size))
+        return self._generate("<inicio>")
 
     def fuzz(self) -> str:
         return self.generate_board()
