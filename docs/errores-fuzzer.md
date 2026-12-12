@@ -15,3 +15,10 @@ Un tablero como `...,0;` o una fila terminada en `,` se aceptaba, porque `split`
 
 ## Nota
 Los errores 2 y 3 aparecieron recién después de arreglar el 1, porque antes el crash los tapaba.
+
+
+## 4. Dos fusiones desbordaban el puntaje
+
+En un tablero 2×2 lleno de fichas de 536870912, mover a la izquierda debería sumar 2147483648 puntos. Con aserciones activadas se producía un `AssertionError`; al desactivarlas aparecía un puntaje de −2147483648.
+
+**Arreglo:** acumular y devolver el puntaje como `long`. Se verificó el resultado en la CLI y se agregó un test de regresión. El testigo, las corridas previas y las cuatro verificaciones posteriores están en [Pruebas del generador de tableros](pruebas-gramatica.md).

@@ -14,6 +14,13 @@ import org.junit.jupiter.api.Test;
 import ar.edu.unrc.game2048.Board.Position;
 
 public class BoardTest {
+    @Test
+    public void scoreCanExceedIntegerMaxValue() {
+        Board board = new Board(2, "536870912,536870912;536870912,536870912");
+        board.moveLeft();
+        assertEquals(2147483648L, board.getScore());
+    }
+
     /*Necesary method, wich is used to make manual boards */
     private Board createEmptyBoard(){
         Board board = new Board();
@@ -144,7 +151,7 @@ public class BoardTest {
         Board board = new Board();
  
         //ACTT
-        int gettedScore = board.getScore();
+        long gettedScore = board.getScore();
         
         //ASSERT
         assertTrue(gettedScore == expectedScore);
@@ -168,7 +175,7 @@ public class BoardTest {
         board.moveUp();
         
         //ASSERT
-        int actualScore = board.getScore();
+        long actualScore = board.getScore();
         assertTrue(actualScore == expectedScore);
     }
 

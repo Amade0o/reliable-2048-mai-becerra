@@ -320,7 +320,7 @@ public class RegressionTest0 {
         ar.edu.unrc.game2048.RandomNumGeneration.DeterministicRandom deterministicRandom9 = new ar.edu.unrc.game2048.RandomNumGeneration.DeterministicRandom((java.util.List<java.lang.Integer>) intList7);
         ar.edu.unrc.game2048.Board board10 = new ar.edu.unrc.game2048.Board((int) (byte) 1, (ar.edu.unrc.game2048.RandomNumGeneration.IRandom) deterministicRandom9);
         boolean boolean11 = board10.moveUp();
-        int int12 = board10.getScore();
+        int int12 = Math.toIntExact(board10.getScore());
         org.junit.Assert.assertNotNull(intArray6);
         org.junit.Assert.assertArrayEquals(intArray6, new java.lang.Integer[] { 100, 1, 1, 10, 1 });
         org.junit.Assert.assertTrue("'" + boolean8 + "' != '" + true + "'", boolean8 == true);
@@ -337,7 +337,7 @@ public class RegressionTest0 {
         boolean boolean8 = java.util.Collections.addAll((java.util.Collection<java.lang.Integer>) intList7, intArray6);
         ar.edu.unrc.game2048.RandomNumGeneration.DeterministicRandom deterministicRandom9 = new ar.edu.unrc.game2048.RandomNumGeneration.DeterministicRandom((java.util.List<java.lang.Integer>) intList7);
         ar.edu.unrc.game2048.Board board10 = new ar.edu.unrc.game2048.Board((int) (byte) 1, (ar.edu.unrc.game2048.RandomNumGeneration.IRandom) deterministicRandom9);
-        int int11 = board10.getScore();
+        int int11 = Math.toIntExact(board10.getScore());
         // The following exception was thrown during execution in test generation
         try {
             ar.edu.unrc.game2048.Cell cell14 = board10.getCell(0, 10);
@@ -362,7 +362,7 @@ public class RegressionTest0 {
         ar.edu.unrc.game2048.Board board9 = new ar.edu.unrc.game2048.Board((ar.edu.unrc.game2048.RandomNumGeneration.IRandom) deterministicRandom8);
         boolean boolean10 = board9.hasEmptyCells();
         boolean boolean12 = board9.equals((java.lang.Object) (short) 1);
-        int int13 = board9.getScore();
+        int int13 = Math.toIntExact(board9.getScore());
         org.junit.Assert.assertNotNull(intArray5);
         org.junit.Assert.assertArrayEquals(intArray5, new java.lang.Integer[] { 100, 1, 1, 10, 1 });
         org.junit.Assert.assertTrue("'" + boolean7 + "' != '" + true + "'", boolean7 == true);
@@ -478,7 +478,7 @@ public class RegressionTest0 {
         ar.edu.unrc.game2048.Board board9 = new ar.edu.unrc.game2048.Board((ar.edu.unrc.game2048.RandomNumGeneration.IRandom) deterministicRandom8);
         boolean boolean10 = board9.moveRight();
         ar.edu.unrc.game2048.Board board11 = new ar.edu.unrc.game2048.Board(board9);
-        int int12 = board11.getScore();
+        int int12 = Math.toIntExact(board11.getScore());
         org.junit.Assert.assertNotNull(intArray5);
         org.junit.Assert.assertArrayEquals(intArray5, new java.lang.Integer[] { 100, 1, 1, 10, 1 });
         org.junit.Assert.assertTrue("'" + boolean7 + "' != '" + true + "'", boolean7 == true);
@@ -738,7 +738,7 @@ public class RegressionTest0 {
         boolean boolean8 = java.util.Collections.addAll((java.util.Collection<java.lang.Integer>) intList7, intArray6);
         ar.edu.unrc.game2048.RandomNumGeneration.DeterministicRandom deterministicRandom9 = new ar.edu.unrc.game2048.RandomNumGeneration.DeterministicRandom((java.util.List<java.lang.Integer>) intList7);
         ar.edu.unrc.game2048.Board board10 = new ar.edu.unrc.game2048.Board((int) (byte) 1, (ar.edu.unrc.game2048.RandomNumGeneration.IRandom) deterministicRandom9);
-        int int11 = board10.getScore();
+        int int11 = Math.toIntExact(board10.getScore());
         boolean boolean12 = board10.moveLeft();
         boolean boolean13 = board10.moveRight();
         org.junit.Assert.assertNotNull(intArray6);
