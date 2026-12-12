@@ -80,7 +80,7 @@ public class CellTest {
         Cell cell = new Cell(value);
 
         //Act
-        int obtainedValue = cell.getValue();
+        long obtainedValue = cell.getValue();
 
         //Assert
         assertEquals(value, obtainedValue);

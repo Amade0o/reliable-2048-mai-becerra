@@ -32,7 +32,7 @@ class MoveFuzzer(Fuzzer):
 
 
 class BoardFuzzer(Fuzzer):
-    CELL_VALUES = ["0", "2", "4", "8", "16", "32", "64", "128", "256", "512", "1024"]
+    CELL_VALUES = ["0"] + [str(2**exponent) for exponent in range(1, 31)]
 
     def __init__(self, size: int = 4):
         self.size = size
@@ -74,7 +74,7 @@ class GameFuzzer(Fuzzer):
 
     Con tablero_manual=True arma un tablero inicial de tamaño y valores variables:
     desde 4x4 sin tamaño máximo (los chicos son mucho más frecuentes), con
-    potencias de 2 de hasta 2^29.
+    potencias de 2 de hasta 2^30.
     """
 
     def __init__(self, tablero_manual: bool = False):
@@ -87,6 +87,6 @@ class GameFuzzer(Fuzzer):
 
         size = int(4 * random.paretovariate(1))
         board = BoardFuzzer(size)
-        max_exponent = random.randint(1, 29)
-        board.CELL_VALUES = ["0"] + [str(2**k) for k in range(1, max_exponent + 1)]
+        cantidad = random.randint(2, len(board.CELL_VALUES))
+        board.CELL_VALUES = board.CELL_VALUES[:cantidad]
         return f"Y\n{size}\n{board.fuzz()}\n{moves}"

@@ -507,7 +507,7 @@ public class RegressionTest0 {
         if (debug)
             System.out.format("%n%s%n", "RegressionTest0.test30");
         ar.edu.unrc.game2048.Cell cell0 = ar.edu.unrc.game2048.Cell.EMPTY;
-        int int1 = cell0.getValue();
+        long int1 = cell0.getValue();
         ar.edu.unrc.game2048.Board.Position position4 = new ar.edu.unrc.game2048.Board.Position(2048, 0);
         java.lang.String str5 = position4.toString();
         boolean boolean6 = cell0.equals((java.lang.Object) str5);
@@ -551,7 +551,7 @@ public class RegressionTest0 {
         if (debug)
             System.out.format("%n%s%n", "RegressionTest0.test33");
         ar.edu.unrc.game2048.Cell cell0 = ar.edu.unrc.game2048.Cell.EMPTY;
-        int int1 = cell0.getValue();
+        long int1 = cell0.getValue();
         ar.edu.unrc.game2048.Cell cell2 = ar.edu.unrc.game2048.Cell.EMPTY;
         java.lang.String str3 = cell2.toString();
         boolean boolean4 = cell0.equals((java.lang.Object) cell2);
@@ -629,7 +629,7 @@ public class RegressionTest0 {
         if (debug)
             System.out.format("%n%s%n", "RegressionTest0.test37");
         ar.edu.unrc.game2048.Cell cell0 = ar.edu.unrc.game2048.Cell.EMPTY;
-        int int1 = cell0.getValue();
+        long int1 = cell0.getValue();
         ar.edu.unrc.game2048.Cell cell2 = ar.edu.unrc.game2048.Cell.EMPTY;
         java.lang.String str3 = cell2.toString();
         boolean boolean4 = cell0.equals((java.lang.Object) cell2);
@@ -879,7 +879,7 @@ public class RegressionTest0 {
         if (debug)
             System.out.format("%n%s%n", "RegressionTest0.test51");
         ar.edu.unrc.game2048.Cell cell0 = ar.edu.unrc.game2048.Cell.EMPTY;
-        int int1 = cell0.getValue();
+        long int1 = cell0.getValue();
         ar.edu.unrc.game2048.Cell cell2 = ar.edu.unrc.game2048.Cell.EMPTY;
         java.lang.String str3 = cell2.toString();
         boolean boolean4 = cell0.equals((java.lang.Object) cell2);
@@ -935,8 +935,8 @@ public class RegressionTest0 {
         if (debug)
             System.out.format("%n%s%n", "RegressionTest0.test54");
         ar.edu.unrc.game2048.Cell cell0 = ar.edu.unrc.game2048.Cell.EMPTY;
-        int int1 = cell0.getValue();
-        int int2 = cell0.getValue();
+        long int1 = cell0.getValue();
+        long int2 = cell0.getValue();
         ar.edu.unrc.game2048.Cell cell3 = ar.edu.unrc.game2048.Cell.EMPTY;
         java.lang.String str4 = cell3.toString();
         ar.edu.unrc.game2048.Cell cell5 = ar.edu.unrc.game2048.Cell.EMPTY;

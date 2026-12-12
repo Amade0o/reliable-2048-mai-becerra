@@ -131,7 +131,7 @@ public class Board {
                 if (!values[c].matches("[0-9]+")) {
                     throw new IllegalArgumentException("Invalid cell value: '" + values[c] + "'");
                 }
-                int value = Integer.parseInt(values[c]);
+                long value = Long.parseLong(values[c]);
                 grid[r][c] = value == 0 ? Cell.EMPTY : new Cell(value);
             }
         }
