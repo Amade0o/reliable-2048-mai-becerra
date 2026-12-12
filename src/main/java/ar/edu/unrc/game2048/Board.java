@@ -47,7 +47,7 @@ public class Board {
     /**
      * Game accumulated score.
      */
-    private int score;
+    private long score;
 
     /**
      * Creates a new board of the default size (4x4) with two random tiles.
@@ -182,7 +182,7 @@ public class Board {
      *
      * @return the score
      */
-    public int getScore() {
+    public long getScore() {
         return score;
     }
 

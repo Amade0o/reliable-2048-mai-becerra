@@ -6,12 +6,15 @@ from .runners import (
 )
 
 
-def fuzz_moves():
-    run_trials(DefaultBoardRunner(), MoveFuzzer())
+def fuzz_moves(trials: int = 20):
+    run_trials(DefaultBoardRunner(), MoveFuzzer(), trials)
 
 
-def fuzz_boards(size: int = 4):
-    run_trials(ManualBoardRunner(size), BoardFuzzer(size))
+def fuzz_boards(size: int = 4, trials: int = 20, cells=None, move=None):
+    fuzzer = BoardFuzzer(size)
+    if cells is not None:
+        fuzzer.CELL_VALUES = [str(cell) for cell in cells]
+    run_trials(ManualBoardRunner(size, move), fuzzer, trials)
 
 
 def run_trials(runner: Runner, fuzzer: Fuzzer, trials: int = 20):

@@ -36,14 +36,18 @@ class CLIRunner(Runner):
 
 
 class ManualBoardRunner(CLIRunner):
-    def __init__(self, size: int = 4):
+    def __init__(self, size: int = 4, move=None):
         self.size = size
+        self.move = move
         self.move_fuzzer = MoveFuzzer()
 
     # Carga tablero y genera movimientos
     def run(self, board: str):
-        moves = self.move_fuzzer.generate_moves()
-        return super().run(f"Y\n{self.size}\n{board}\n{moves}")
+        moves = self.move_fuzzer.generate_moves() if self.move is None else f"{self.move}\nq\n"
+        result, outcome = super().run(f"Y\n{self.size}\n{board}\n{moves}")
+        if outcome == PASS and ("Invalid board" in result.stdout or "Final score:" not in result.stdout):
+            outcome = FAIL
+        return result, outcome
 
 
 class DefaultBoardRunner(CLIRunner):

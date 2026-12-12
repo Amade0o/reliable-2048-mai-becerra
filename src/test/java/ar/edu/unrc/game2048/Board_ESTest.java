@@ -725,7 +725,7 @@ public class Board_ESTest {
       assertEquals(4, Board.DEFAULT_SIZE);
       assertTrue(linkedList0.contains(2581));
       
-      int int0 = board0.getScore();
+      int int0 = Math.toIntExact(board0.getScore());
       assertEquals(2, linkedList0.size());
       assertFalse(board0.isWinningBoard());
       assertEquals(4, board0.getSize());
@@ -1772,7 +1772,7 @@ public class Board_ESTest {
       assertEquals(2048, Board.WINNING_VALUE);
       assertTrue(linkedList0.contains(2555));
       
-      int int0 = board0.getScore();
+      int int0 = Math.toIntExact(board0.getScore());
       assertEquals(1, linkedList0.size());
       assertEquals(4, board0.getSize());
       assertEquals(0, board0.getScore());
@@ -2404,7 +2404,7 @@ public class Board_ESTest {
       assertEquals(4, Board.DEFAULT_SIZE);
       assertTrue(linkedList0.contains(integer0));
       
-      int int0 = board0.getScore();
+      int int0 = Math.toIntExact(board0.getScore());
       assertEquals(1, linkedList0.size());
       assertEquals(4, board0.getSize());
       assertEquals(0, board0.getScore());
@@ -2927,7 +2927,7 @@ public class Board_ESTest {
       assertEquals(4, Board.DEFAULT_SIZE);
       assertTrue(linkedList0.contains(int0));
       
-      int int1 = board0.getScore();
+      int int1 = Math.toIntExact(board0.getScore());
       assertFalse(int1 == int0);
       assertEquals(1, linkedList0.size());
       assertEquals(4, board0.getSize());
@@ -3070,7 +3070,7 @@ public class Board_ESTest {
       assertEquals(2048, Board.WINNING_VALUE);
       assertTrue(linkedList0.contains(integer0));
       
-      int int0 = board0.getScore();
+      int int0 = Math.toIntExact(board0.getScore());
       assertEquals(1, linkedList0.size());
       assertFalse(board0.isWinningBoard());
       assertTrue(board0.repOK());
@@ -3339,7 +3339,7 @@ public class Board_ESTest {
       assertEquals(4, Board.DEFAULT_SIZE);
       assertTrue(linkedList0.contains(2563));
       
-      int int0 = board0.getScore();
+      int int0 = Math.toIntExact(board0.getScore());
       assertEquals(1, linkedList0.size());
       assertEquals(4, board0.getSize());
       assertTrue(board0.repOK());
@@ -3610,7 +3610,7 @@ public class Board_ESTest {
       assertEquals(2048, Board.WINNING_VALUE);
       assertTrue(linkedList0.contains(2555));
       
-      int int0 = board0.getScore();
+      int int0 = Math.toIntExact(board0.getScore());
       assertEquals(1, linkedList0.size());
       assertTrue(board0.repOK());
       assertEquals(4, board0.getSize());
