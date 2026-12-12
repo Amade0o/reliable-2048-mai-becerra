@@ -20,7 +20,7 @@ public class Cell_ESTest {
   @Test(timeout = 60000)
   public void test01()  throws Throwable  {
       Cell cell0 = Cell.EMPTY;
-      int int0 = cell0.getValue();
+      long int0 = cell0.getValue();
       assertEquals(0, int0);
   }
 
@@ -234,7 +234,7 @@ public class Cell_ESTest {
   @Test(timeout = 60000)
   public void test23()  throws Throwable  {
       Cell cell0 = new Cell(2);
-      int int0 = cell0.getValue();
+      long int0 = cell0.getValue();
       assertEquals(2, int0);
   }
 

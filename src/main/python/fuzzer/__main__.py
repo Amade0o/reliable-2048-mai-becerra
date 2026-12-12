@@ -1,5 +1,6 @@
 import argparse
 
+from .generators import BoardFuzzer
 from .trials import fuzz_board_mutations, fuzz_boards, fuzz_moves
 
 
@@ -15,7 +16,7 @@ def leer_argumentos():
     parser.add_argument("mode", nargs="?", choices=["boards", "moves", "mutate"], default="boards")
     parser.add_argument("--trials", type=entero_positivo, help="cantidad de pruebas")
     parser.add_argument("--size", type=entero_positivo, help="lado del tablero")
-    valores = [0] + [2**n for n in range(1, 31)]
+    valores = [int(valor) for valor in BoardFuzzer.CELL_VALUES]
     parser.add_argument("--cell", nargs="+", type=int, choices=valores, metavar="VALOR",
                         help="valores entre los que se sortea cada celda")
     parser.add_argument("--move", choices=["a", "s", "w", "d"], help="hacer un solo movimiento y salir")

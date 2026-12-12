@@ -19,7 +19,7 @@ public final class Cell {
     /**
      * Cell value (0 for empty, or a power of two greater than 1).
      */
-    private final int value;
+    private final long value;
     
     /**
      * The empty cell singleton (value = 0).
@@ -32,7 +32,7 @@ public final class Cell {
      * @param value the value of the cell (must be 0 or a power of two greater than 1)
      * @throws IllegalArgumentException if the value is not 0 nor a power of two greater than 1
      */
-    public Cell(int value) {
+    public Cell(long value) {
         if (value < 0 || value == 1 || (value != 0 && (value & (value - 1)) != 0)) {
             throw new IllegalArgumentException("Cell value must be 0 or a power of two greater than 1: " + value);
         }
@@ -54,7 +54,7 @@ public final class Cell {
      * 
      * @return the cell value (0 for empty cells)
      */
-    public int getValue() {
+    public long getValue() {
         return value;
     }
 
@@ -72,7 +72,7 @@ public final class Cell {
             return true;
         }
 
-        int remaining = value;
+        long remaining = value;
         while (remaining % 2 == 0) {
             remaining /= 2;
         }
