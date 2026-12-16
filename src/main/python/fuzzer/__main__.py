@@ -1,3 +1,6 @@
+# Desde la raíz del proyecto: mvn -q compile && export PYTHONPATH=src/main/python
+# Jugar 100 tableros aleatorios: python3 -m fuzzer --trials 100
+# Repetir el caso del puntaje: python3 -m fuzzer --trials 1 --size 2 --cell 536870912 --move a
 import argparse
 
 from .generators import BoardFuzzer
@@ -28,11 +31,14 @@ def leer_argumentos():
 
 def main():
     args = leer_argumentos()
+    # Sin indicar modo se usa boards. moves prueba movimientos y mutate altera tableros.
+    # Si se omite --trials, se hacen 20 pruebas en boards y moves, o 100 en mutate.
     if args.mode == "moves":
         fuzz_moves(trials=args.trials or 20)
     elif args.mode == "mutate":
         fuzz_board_mutations(trials=args.trials or 100)
     else:
+        # --cell y --move permiten repetir un tablero uniforme con una jugada fija.
         fuzz_boards(size=args.size or 4, trials=args.trials or 20, cells=args.cell, move=args.move)
 
 
