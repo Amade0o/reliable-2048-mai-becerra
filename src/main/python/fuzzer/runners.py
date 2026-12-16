@@ -14,6 +14,7 @@ class Runner:
 
 
 class CLIRunner(Runner):
+    # -ea activa las aserciones de Java para detectar violaciones de invariantes.
     COMMAND = ["java", "-ea", "-cp", "./target/classes", "ar.edu.unrc.game2048.MainCLI"]
     TIMEOUT = 10
 
@@ -28,6 +29,7 @@ class CLIRunner(Runner):
                 timeout=self.TIMEOUT,
             )
         except subprocess.TimeoutExpired:
+            # Al vencer el tiempo, la prueba queda sin un resultado concluyente.
             return None, UNRESOLVED
 
         if result.returncode != 0 or result.stderr:
@@ -45,6 +47,7 @@ class ManualBoardRunner(CLIRunner):
     def run(self, board: str):
         moves = self.move_fuzzer.generate_moves() if self.move is None else f"{self.move}\nq\n"
         result, outcome = super().run(f"Y\n{self.size}\n{board}\n{moves}")
+        # La CLI puede salir con código 0 aun si rechaza el tablero o no imprime el puntaje final.
         if outcome == PASS and ("Invalid board" in result.stdout or "Final score:" not in result.stdout):
             outcome = FAIL
         return result, outcome

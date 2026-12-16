@@ -15,6 +15,8 @@ def entero_positivo(texto):
 
 
 def leer_argumentos():
+    # Define los modos del fuzzer y las opciones de la consola, como la cantidad de pruebas
+    # y la configuración del tablero. Valida los valores y las combinaciones antes de ejecutar el modo elegido.
     parser = argparse.ArgumentParser(description="Ejecuta el fuzzer de 2048.")
     parser.add_argument("mode", nargs="?", choices=["boards", "moves", "mutate"], default="boards")
     parser.add_argument("--trials", type=entero_positivo, help="cantidad de pruebas")
@@ -24,6 +26,7 @@ def leer_argumentos():
                         help="valores entre los que se sortea cada celda")
     parser.add_argument("--move", choices=["a", "s", "w", "d"], help="hacer un solo movimiento y salir")
     args = parser.parse_args()
+    # Rechazamos las opciones que el modo elegido ignoraría al ejecutar las pruebas.
     if args.mode != "boards" and (args.size, args.cell, args.move) != (None, None, None):
         parser.error("--size, --cell y --move corresponden al modo boards")
     return args
@@ -36,6 +39,7 @@ def main():
     if args.mode == "moves":
         fuzz_moves(trials=args.trials or 20)
     elif args.mode == "mutate":
+        # Este modo altera tableros generados para comprobar si el juego los valida correctamente.
         fuzz_board_mutations(trials=args.trials or 100)
     else:
         # --cell y --move permiten repetir un tablero uniforme con una jugada fija.
