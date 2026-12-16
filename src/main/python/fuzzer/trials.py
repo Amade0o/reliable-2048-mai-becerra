@@ -13,10 +13,7 @@ def fuzz_moves(trials: int = 20):
 def fuzz_boards(size: int = 4, trials: int = 20, cells=None, move=None):
     fuzzer = BoardFuzzer(size)
     if cells is not None:
-<<<<<<< HEAD
-=======
         # La gramática sortea cada casilla entre los valores pasados con --cell.
->>>>>>> aec3ab339a5ad3c1785c1246fe7d06ce2fc60ea2
         fuzzer.CELL_VALUES = [str(cell) for cell in cells]
     run_trials(ManualBoardRunner(size, move), fuzzer, trials)
 

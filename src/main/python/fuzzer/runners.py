@@ -47,10 +47,7 @@ class ManualBoardRunner(CLIRunner):
     def run(self, board: str):
         moves = self.move_fuzzer.generate_moves() if self.move is None else f"{self.move}\nq\n"
         result, outcome = super().run(f"Y\n{self.size}\n{board}\n{moves}")
-<<<<<<< HEAD
-=======
         # La CLI puede salir con código 0 aun si rechaza el tablero o no imprime el puntaje final.
->>>>>>> aec3ab339a5ad3c1785c1246fe7d06ce2fc60ea2
         if outcome == PASS and ("Invalid board" in result.stdout or "Final score:" not in result.stdout):
             outcome = FAIL
         return result, outcome
