@@ -66,7 +66,7 @@ Requiere los tests de Randoop ya compilados en `target/defensa/randoop` (un `mvn
 | Constructor | requiere `row >= 0`, `col >= 0`; los guarda sin cambios |
 | `hashCode()` | `return == 31 * row + col + 961` |
 
-## Cuidado: no son reglas del juego
+## No son reglas del juego
 
 Daikon solo informa lo que vio cumplirse en las ejecuciones:
 
