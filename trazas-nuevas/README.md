@@ -13,6 +13,10 @@ En una partida sobre un tablero con fichas muy grandes, el puntaje pasó de 1.53
 
 Por eso Daikon **ya no informa `score >= 0` como invariante de la clase**, aunque `repOK()` lo exige. Con las aserciones activadas, ese `repOK()` falla y el juego se corta. Solo se alcanzó partiendo de un tablero construido, con valores muy por encima de los de una partida normal.
 
+### También se desborda el valor de `Cell`
+
+Con el nuevo fuzzer, que llega a fichas de 2³⁰, Daikon **tampoco infirió `value >= 0` para `Cell`**. Al fusionar dos fichas de 2³⁰, `Cell.mergeWith` duplica el valor en un `int` y obtiene −2.147.483.648, por lo que una muestra con valor negativo falsificó el invariante. Con las trazas anteriores (fichas de hasta 2²⁹, cuya fusión da 2³⁰ y todavía entra en un `int`) ese invariante sobrevivía, así que no se veía el desborde.
+
 ## Cómo reproducirlo
 
 ```bash
@@ -23,7 +27,7 @@ Requiere los tests de Randoop ya compilados en `target/defensa/randoop` (un `mvn
 
 ## `Cell`
 
-**Siempre se cumple:** `value >= 0`
+**Siempre se cumple:** `value >= 0` (solo con las trazas sin fichas de 2³⁰; con el nuevo fuzzer Daikon ya no lo infiere, ver el hallazgo de arriba)
 
 | Método | Aserción | En palabras |
 |---|---|---|
